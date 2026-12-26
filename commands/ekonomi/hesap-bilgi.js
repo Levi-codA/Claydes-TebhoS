@@ -1,4 +1,4 @@
-const { AttachmentBuilder } = require('discord.js');
+const { dosyaliMesajGonder } = require('../../utils/tebhos/dosyaGonder');
 const Kullanici = require('../../models/Kullanici');
 const eko = require('../../utils/ekonomi/ekonomi');
 const { kullaniciBul } = require('../../utils/core/yardimci');
@@ -25,8 +25,8 @@ module.exports.run = async (client, message, args, config) => {
     dil: config.dil,
     eko,
   });
-  return message.reply({
-    files: [new AttachmentBuilder(kart, { name: 'hesap.png' })],
-    allowedMentions: { repliedUser: false },
-  });
+  return dosyaliMesajGonder(message.channel, {
+    content: `📊 **${hedef.username}** hesabı`,
+    allowedMentions: { parse: [] },
+  }, [{ attachment: kart, name: 'hesap.png', contentType: 'image/png' }]);
 };

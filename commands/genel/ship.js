@@ -1,3 +1,4 @@
+const { dosyaliMesajGonder } = require('../../utils/tebhos/dosyaGonder');
 const { createCanvas, loadImage } = require('@napi-rs/canvas');
 
 const yorum = (y, tr) => tr(
@@ -207,8 +208,8 @@ module.exports.run = async (client, message, args, config) => {
   const tepkiNo = yuzde <= 10 ? 0 : yuzde <= 25 ? 1 : yuzde <= 40 ? 2 : yuzde <= 60 ? 3 : yuzde <= 80 ? 4 : yuzde < 100 ? 5 : 6;
   const tepkiMetni = tr(`gen_ship_r_${tepkiNo}`);
 
-  await message.reply({
+  await dosyaliMesajGonder(message.channel, {
     content: tr('gen_ship_line', { a: u1.username, b: u2.username, yorum: tepkiMetni }),
-    files: [{ attachment: png, name: 'ship.png' }],
-  });
+    allowedMentions: { parse: [] },
+  }, [{ attachment: png, name: 'ship.png', contentType: 'image/png' }]);
 };

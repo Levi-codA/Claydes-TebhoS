@@ -1,5 +1,6 @@
-const { EmbedBuilder, PermissionsBitField, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
+const { EmbedBuilder, PermissionsBitField } = require('discord.js');
 const Sunucu = require('../../models/Sunucu');
+const { tepkileriEkle } = require('../../utils/tebhos/tepkiMenu');
 
 module.exports.run = async (client, message, args, config) => {
   const tr = config.t;
@@ -23,12 +24,13 @@ module.exports.run = async (client, message, args, config) => {
                     `⟩ **${tr('bl_lbl_bot_role')}:**\n${sunucu.botlist.botlarRolId ? `<@&${sunucu.botlist.botlarRolId}>` : yok}\n\n` +
                     `**${tr('bl_panel_state')}:** ${sunucu.botlist.aktifMi !== false ? tr('bl_panel_on') : tr('bl_panel_off')}`);
 
-  // Butonlar
-  const butonlar = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId('botlist_mesaj_gonder').setLabel(tr('bl_btn_send_msg_alt')).setEmoji('📩').setStyle(ButtonStyle.Success),
-    new ButtonBuilder().setCustomId('botlist_durum_degistir').setLabel(tr(sunucu.botlist.aktifMi !== false ? 'bl_btn_close' : 'bl_btn_open')).setEmoji(sunucu.botlist.aktifMi !== false ? '🔴' : '🟢').setStyle(sunucu.botlist.aktifMi !== false ? ButtonStyle.Danger : ButtonStyle.Success),
-    new ButtonBuilder().setCustomId('botlist_yeniden_kur').setLabel(tr('bl_btn_reinstall')).setEmoji('🔄').setStyle(ButtonStyle.Secondary)
-  );
+  embed.addFields({
+    name: 'Tepki menüsü',
+    value: '📩 Yönergeyi başvuru kanalına gönder\n🔴 Başvuruları kapat\n🟢 Başvuruları aç'
+  });
 
-  return message.channel.send({ embeds: [embed], components: [butonlar] });
+  const panel = await message.channel.send({ embeds: [embed] });
+  await Sunucu.updateOne({ guildId: message.guild.id }, { $set: { 'botlist.panelMesajId': panel.id, 'botlist.prefix': config.prefix } });
+  await tepkileriEkle(panel, ['📩', '🔴', '🟢']);
+  return panel;
 };

@@ -1,6 +1,8 @@
-const { EmbedBuilder, PermissionsBitField, ActionRowBuilder, ButtonBuilder, ButtonStyle, ChannelType } = require('discord.js');
+const { EmbedBuilder, PermissionsBitField, ChannelType } = require('discord.js');
 const Sunucu = require('../../models/Sunucu');
 const { hataEmbed } = require('../../utils/core/yardimci');
+const { basvuruMesajiGonder, panelMesajiniKaydet } = require('../../utils/botlist/duyuru');
+const { tepkileriEkle } = require('../../utils/tebhos/tepkiMenu');
 
 module.exports.run = async (client, message, args, config) => {
   const tr = config.t;
@@ -79,6 +81,7 @@ module.exports.run = async (client, message, args, config) => {
           'botlist.gelistiriciRolId': degerler.yetkiliRol.id,
           'botlist.botlarRolId': degerler.botRol.id,
           'botlist.aktifMi': true,
+          'botlist.prefix': config.prefix,
         },
       },
       { upsert: true }
@@ -88,9 +91,19 @@ module.exports.run = async (client, message, args, config) => {
     return iptalEt(tr('bl_save_err'));
   }
 
-  const butonlar = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId('botlist_mesaj_gonder').setLabel(tr('bl_btn_send_msg')).setEmoji('📩').setStyle(ButtonStyle.Success),
-    new ButtonBuilder().setCustomId('botlist_durum_degistir').setLabel(tr('bl_btn_close')).setEmoji('🔴').setStyle(ButtonStyle.Danger)
-  );
-  await setupMsg.edit({ embeds: [goster('Green', tr('bl_done'))], components: [butonlar] }).catch(() => {});
+  // Kurulum biter bitmez başvuru kanalına komut yönergesini otomatik gönder.
+  let duyuruSonucu = null;
+  try {
+    duyuruSonucu = await basvuruMesajiGonder(message.guild, { basvuruKanalId: degerler.basvuruKanal.id }, config.prefix);
+  } catch (err) {
+    console.error('[BOTLİST-KUR] Başvuru mesajı gönderilemedi:', err);
+  }
+
+  const sonMetin = duyuruSonucu
+    ? `${tr('bl_done')}\n\n📩 Başvuru yönergesi ${duyuruSonucu.kanal} kanalına gönderildi.\n\n📩: Yönergeyi yeniden gönder\n🔴: Başvuruları kapat\n🟢: Başvuruları aç`
+    : `${tr('bl_done')}\n\n⚠️ Başvuru yönergesi gönderilemedi. Botun kanalda Mesaj Gönderme iznini kontrol et.\n📩: Yeniden gönder\n🔴: Başvuruları kapat\n🟢: Başvuruları aç`;
+
+  await setupMsg.edit({ embeds: [goster('Green', sonMetin)] }).catch(() => {});
+  await panelMesajiniKaydet(message.guild.id, setupMsg.id).catch((err) => console.error('[BOTLİST-KUR] Panel ID kaydedilemedi:', err));
+  await tepkileriEkle(setupMsg, ['📩', '🔴', '🟢']);
 };

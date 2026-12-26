@@ -1,4 +1,5 @@
 const { hataEmbed, kullaniciBul } = require('../core/yardimci');
+const { dosyaliMesajGonder } = require('../tebhos/dosyaGonder');
 
 // Eğlence komutları (yumruk-at, öp, sarıl, tokat, okşa): embedsiz düz mesaj + GIF dosyası (ship komutu gibi, canvas yok).
 // GIF ücretsiz servislerden indirilir; biri çalışmazsa sıradaki denenir. Hiçbiri çalışmazsa sadece yazı gider.
@@ -56,7 +57,15 @@ async function hareketCalistir(client, message, args, config, kategori, komut) {
     content: tr(`act_${kategori}`, { a: `**${message.author.username}**`, b: `${hedef}` }),
     allowedMentions: { parse: ['users'], repliedUser: false },
   };
-  if (gif) yuk.files = [{ attachment: gif.buffer, name: `${kategori}.${gif.uzanti}` }];
+  if (gif) {
+    try {
+      return await dosyaliMesajGonder(message.channel, yuk, [{ attachment: gif.buffer, name: `${kategori}.${gif.uzanti}`, contentType: 'image/gif' }]);
+    } catch (err) {
+      console.error(`[HAREKET] ${komut} GIF gönderilemedi:`, err.rawError || err.message);
+      // GIF yüklenemezse komut tamamen boşa düşmesin; metin mesajını gönder.
+      return message.channel.send({ content: `${yuk.content}\n⚠️ GIF gönderilemedi, metin olarak iletildi.`, allowedMentions: yuk.allowedMentions });
+    }
+  }
   return message.reply(yuk);
 }
 

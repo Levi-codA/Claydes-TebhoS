@@ -1,4 +1,5 @@
 const { EmbedBuilder } = require('discord.js');
+const { tepkiEkle } = require('../utils/tebhos/tepkiMenu');
 const Sunucu = require('../models/Sunucu');
 const Oyun = require('../models/Oyun');
 const { ALIAS, ALIAS_ARGS } = require('../utils/core/alias');
@@ -79,7 +80,7 @@ async function sayiOyunu(message, oyun, tr) {
     const tebrik = new EmbedBuilder().setColor('Green').setDescription(tr('ekn_mc_num_milestone', { user: `${message.author}`, n: girilen }));
     message.channel.send({ embeds: [tebrik] }).catch(() => {});
   }
-  message.react('✅').catch((err) => console.error('[OYUN] Tepki eklenemedi:', err.message));
+  tepkiEkle(message, '✅').catch((err) => console.error('[OYUN] Tepki eklenemedi:', err.message));
 }
 
 // --- KELİME TÜRETMECE ---
@@ -122,7 +123,7 @@ async function kelimeOyunu(message, oyun, tr) {
   // Veritabanı şişmesin: sadece son 1000 kelime hatırlanır
   if (oyun.kelime.kullanilanKelimeler.length > 1000) oyun.kelime.kullanilanKelimeler = oyun.kelime.kullanilanKelimeler.slice(-1000);
   await oyun.save();
-  message.react('✅').catch((err) => console.error('[OYUN] Tepki eklenemedi:', err.message));
+  tepkiEkle(message, '✅').catch((err) => console.error('[OYUN] Tepki eklenemedi:', err.message));
 
   if (oyun.kelime.sayac % 10 === 0) {
     const bilgi = new EmbedBuilder()

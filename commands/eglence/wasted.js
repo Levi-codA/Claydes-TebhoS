@@ -1,4 +1,4 @@
-const { AttachmentBuilder } = require('discord.js');
+const { dosyaliMesajGonder } = require('../../utils/tebhos/dosyaGonder');
 const { createCanvas, loadImage } = require('@napi-rs/canvas');
 const { kullaniciBul } = require('../../utils/core/yardimci');
 
@@ -36,11 +36,11 @@ module.exports.run=async(client,message,args)=>{
   try{
     const user=(await kullaniciBul(client,args[0]))||message.author;
     const avatar=await avatarYukle(user);
-    const file=new AttachmentBuilder(wastedKarti(avatar,user),{name:'wasted.png'});
-    return message.reply({
+    const buffer=wastedKarti(avatar,user);
+    return dosyaliMesajGonder(message.channel,{
       content:user.id===message.author.id?'💀 **WASTED!**':'💀 <@'+user.id+'> için **WASTED!**',
-      files:[file],allowedMentions:{users:[user.id],repliedUser:false}
-    });
+      allowedMentions:{users:[user.id],repliedUser:false}
+    },[{attachment:buffer,name:'wasted.png',contentType:'image/png'}]);
   }catch(error){
     console.error('[WASTED]',error);
     return message.reply('{carpi_emoji} Wasted görseli oluşturulamadı. Biraz sonra tekrar dene.');

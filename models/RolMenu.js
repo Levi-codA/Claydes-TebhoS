@@ -4,7 +4,7 @@ const rolMenuSchema = new mongoose.Schema({
     guildId: { type: String, required: true },
     channelId: { type: String, required: true },
     messageId: { type: String, required: true, unique: true },
-    type: { type: String, enum: ['buton', 'emoji'], required: true },
+    type: { type: String, enum: ['emoji'], required: true },
     rollers: [{
         rolId: { type: String, required: true },
         emoji: { type: String, required: true },

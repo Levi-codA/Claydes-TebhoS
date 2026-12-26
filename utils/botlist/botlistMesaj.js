@@ -1,5 +1,6 @@
 const { EmbedBuilder, escapeMarkdown } = require('discord.js');
 const { t } = require('../dil');
+const { davetLinki } = require('../tebhos/uyum');
 
 // tr verilmezse Türkçe kullanılır (embed'ler sunucu diliyle çağrılır: tr = await dilAl(guildId))
 const TR_VARSAYILAN = (k, v) => t('tr', k, v);
@@ -57,6 +58,7 @@ function basvuruEmbed({ guild, botId, sahipId, prefix, tur, tr = TR_VARSAYILAN }
     ),
     '',
     BASLIK(tr('bl_f_name')), `<@${botId}>`, '',
+    BASLIK('0 izinli bot daveti'), davetLinki(botId, 0), '',
     BASLIK(tr('bl_f_prefix')), escapeMarkdown(String(prefix)), '',
     BASLIK(tr('bl_f_owner')), `<@${sahipId}>`, '',
     BASLIK(tr('bl_f_type')), escapeMarkdown(String(tur)),
@@ -78,6 +80,7 @@ function onayEmbed({ guild, botId, sahipId, tur, yetkili, tr = TR_VARSAYILAN }) 
     alinti(...ust),
     '',
     BASLIK(tr('bl_f_name')), `<@${botId}>`, '',
+    BASLIK('0 izinli bot daveti'), davetLinki(botId, 0), '',
     BASLIK(tr('bl_f_owner')), `<@${sahipId}>`, '',
     BASLIK(tr('bl_f_type')), escapeMarkdown(turBicim(tur, tr)), '',
     alinti(...alt),

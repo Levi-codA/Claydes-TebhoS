@@ -24,7 +24,6 @@ function clientAyarlari(adresler) {
 function paketDuzelt(paket) {
   // discord.js giriş sırasında "application" bilgisini bekler; Tebhos göndermiyor
   if (paket?.t === 'READY' && paket.d && !paket.d.application) paket.d.application = { id: paket.d.user.id, flags: 0 };
-  if (paket?.t === 'INTERACTION_CREATE') console.log('[TEBHOS] Buton/menü tıklaması geldi.');
   if (!paket || !['GUILD_CREATE', 'GUILD_UPDATE'].includes(paket.t)) return;
   if (paket.d?.properties) Object.assign(paket.d, { ...paket.d.properties, ...paket.d });
 }
@@ -34,23 +33,9 @@ function davetLinki(botId, izin = '0') {
   return `${web}/oauth2/authorize?client_id=${botId}&permissions=${izin}&scope=bot`;
 }
 
-// Buton/menü içeren mesajlarda Tebhos desteklemiyorsa konsola yazar (mesajın kendisine dokunmaz)
-function ozellikUyarisi(client) {
-  const istek = client.rest.request.bind(client.rest);
-  const uyar = (ek) => console.warn(`[TEBHOS] Tebhos'da buton/menü özelliği yok. ${ek}`);
-  client.rest.request = async (secenek) => {
-    const bilesenli = secenek.body?.components?.length > 0;
-    let cevap;
-    try {
-      cevap = await istek(secenek);
-    } catch (err) {
-      if (bilesenli) uyar(`Mesaj gönderilemedi: ${err.message}`);
-      throw err;
-    }
-    // Tebhos dönen mesajda butonları/menüleri geri vermiyorsa göstermiyor demektir
-    if (bilesenli && !cevap?.components?.length) uyar('Mesaj gitti ama butonlar/menüler görünmüyor.');
-    return cevap;
-  };
+// TEBHOS mesaj şemasında Discord bileşenleri belgelenmediğinden arayüzlerde tepki menüleri kullanılır.
+function ozellikUyarisi() {
+  // Eski sürümlerle geriye dönük uyumluluk için boş bırakıldı.
 }
 
 module.exports = { ozellikUyarisi, API, adresleriAl, clientAyarlari, paketDuzelt, davetLinki };

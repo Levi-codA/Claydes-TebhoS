@@ -1,6 +1,6 @@
-const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
+const { EmbedBuilder } = require('discord.js');
 const { baslik } = require('../../utils/core/stil');
-const { E, B } = require('../../utils/core/emojiler');
+
 
 // Gerçek oy doğrulaması sağlayan bir servis/webhook bağlı olmadığı için ödül butonu kapalıdır.
 // Kullanıcı sadece config.json içindeki oy.link adresine yönlendirilir; doğrudan coin verilmez.
@@ -18,16 +18,7 @@ module.exports.run = async (client, message, args, config) => {
       inline: false,
     });
 
-  const components = [];
-  if (typeof link === 'string' && /^https?:\/\/\S+$/i.test(link)) {
-    components.push(new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setLabel(tr('vote_open')).setStyle(ButtonStyle.Link).setURL(link).setEmoji(B.link)
-    ));
-  }
+  if (typeof link === 'string' && /^https?:\/\/\S+$/i.test(link)) embed.addFields({ name: '🔗 ' + tr('vote_open'), value: link, inline: false });
 
-  return message.reply({
-    embeds: [embed],
-    components,
-    allowedMentions: { repliedUser: false },
-  });
+  return message.reply({ embeds: [embed], allowedMentions: { repliedUser: false } });
 };

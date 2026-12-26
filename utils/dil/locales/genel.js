@@ -131,7 +131,7 @@ module.exports = {
     yrd_stats: '{istatistik_emoji} İstatistikler',
     yrd_stat_guilds: 'Sunucular', yrd_stat_users: 'Kullanıcılar', yrd_stat_cmds: 'Komutlar',
     yrd_cats: '{parilti_emoji} Kategoriler',
-    yrd_links: '{link_emoji} Bağlantılar', yrd_invite: 'Botu Davet Et', yrd_support: 'Destek Sunucusu',
+    yrd_links: '{link_emoji} Bağlantılar', yrd_invite: 'Botu Davet Et', yrd_support: 'TEBHOS Belgeleri',
     yrd_footer_main: '{bot}  ·  Menü 5 dakika sonra kapanır',
     yrd_prefix_hint: 'Prefix: {p}',
     yrd_placeholder: '{liste_emoji} Komut kategorisi seçin...',
@@ -146,7 +146,7 @@ module.exports = {
     yrd_cat_genel: 'Genel Komutlar', yrd_catd_genel: 'Botun temel komutları',
     yrd_cat_ekonomi: 'Ekonomi', yrd_catd_ekonomi: 'Para, madencilik, seviye ve rütbe',
     yrd_cat_eglence: 'Eğlence', yrd_catd_eglence: 'Aksiyon komutları ve eğlence',
-    yrd_cat_oyun: 'Oyunlar', yrd_catd_oyun: 'Bahisli ve bahissiz oyunlar',
+    yrd_cat_oyun: 'Oyunlar', yrd_catd_oyun: 'Emoji ve mesajlarla oynanan mini oyunlar',
     yrd_cat_moderasyon: 'Moderasyon', yrd_catd_moderasyon: 'Sunucu yönetim komutları',
     yrd_cat_botlist: 'Botlist Sistemi', yrd_catd_botlist: 'Bot ekleme ve onaylama komutları',
 
@@ -156,7 +156,7 @@ module.exports = {
     yrd_u_promo_create: '<coin> [adet]', yrd_u_bet: '<bahis>', yrd_u_opt_bet: '[bahis]',
     yrd_u_crash: '<bahis> [oto-çek]', yrd_u_xox: '<@rakip> [bahis]', yrd_u_user_reason: '<@kişi> [sebep]',
     yrd_u_amount: '<miktar>', yrd_u_lock: '[aç]', yrd_u_autoreply: '<kelime> <cevap>', yrd_u_channel_off: '#kanal | kapat',
-    yrd_u_leaderboard: '[coin | seviye | popülerlik]', yrd_u_rank_no: '<1-6>',
+    yrd_u_leaderboard: '[coin | seviye | xp | popülerlik | seri]', yrd_u_rank_no: '<1-6>',
 
     // ---- yardım: komut açıklamaları ----
     yrd_cmd_yardim: 'Bu yardım menüsünü açar.',
@@ -180,7 +180,7 @@ module.exports = {
     yrd_cmd_tuy_gonder: 'Birine tüy gönderip popülerlik kazandırır.',
     yrd_cmd_rutbeler: 'Tüm rütbeleri listeler.',
     yrd_cmd_rutbe_bilgi: 'Bir rütbenin detayını gösterir.',
-    yrd_cmd_liderlik: 'En iyi 10 kullanıcıyı listeler.',
+    yrd_cmd_liderlik: 'Coin, seviye, XP, popülerlik ve günlük seri sıralamalarını gösterir.',
     yrd_cmd_premium: 'Premium üyelik bilgilerini ve avantajlarını gösterir.',
     yrd_cmd_premium_ver: 'Kullanıcıya premium verir (sadece bot sahibi).',
     yrd_cmd_promo_olustur: 'Promosyon kodu üretir, DM\'den gönderir (sadece bot sahibi).',
@@ -211,6 +211,7 @@ module.exports = {
     yrd_cmd_enable: 'Kapatılan komutu tekrar açar.',
     yrd_cmd_botlist_kur: 'Botlist sistemini adım adım kurar.',
     yrd_cmd_botlist_degistir: 'Mevcut botlist ayarlarını değiştirir.',
+    yrd_cmd_botekle: 'Botunu botlist başvuru kanalına eklemek için başvuru gönderir.',
   },
 
   en: {
@@ -344,7 +345,7 @@ module.exports = {
     yrd_stats: '{istatistik_emoji} Statistics',
     yrd_stat_guilds: 'Servers', yrd_stat_users: 'Users', yrd_stat_cmds: 'Commands',
     yrd_cats: '{parilti_emoji} Categories',
-    yrd_links: '{link_emoji} Links', yrd_invite: 'Invite the Bot', yrd_support: 'Support Server',
+    yrd_links: '{link_emoji} Links', yrd_invite: 'Invite the Bot', yrd_support: 'TEBHOS Docs',
     yrd_footer_main: '{bot}  ·  This menu closes after 5 minutes',
     yrd_prefix_hint: 'Prefix: {p}',
     yrd_placeholder: '{liste_emoji} Select a command category...',
@@ -359,7 +360,7 @@ module.exports = {
     yrd_cat_genel: 'General Commands', yrd_catd_genel: "The bot's basic commands",
     yrd_cat_ekonomi: 'Economy', yrd_catd_ekonomi: 'Money, mining, levels and ranks',
     yrd_cat_eglence: 'Fun', yrd_catd_eglence: 'Action commands and fun',
-    yrd_cat_oyun: 'Games', yrd_catd_oyun: 'Games with and without betting',
+    yrd_cat_oyun: 'Games', yrd_catd_oyun: 'Mini-games played with reactions and messages',
     yrd_cat_moderasyon: 'Moderation', yrd_catd_moderasyon: 'Server management commands',
     yrd_cat_botlist: 'Botlist System', yrd_catd_botlist: 'Bot submission and approval commands',
 
@@ -369,7 +370,7 @@ module.exports = {
     yrd_u_promo_create: '<coin> [count]', yrd_u_bet: '<bet>', yrd_u_opt_bet: '[bet]',
     yrd_u_crash: '<bet> [auto-cashout]', yrd_u_xox: '<@opponent> [bet]', yrd_u_user_reason: '<@user> [reason]',
     yrd_u_amount: '<amount>', yrd_u_lock: '[aç]', yrd_u_autoreply: '<word> <reply>', yrd_u_channel_off: '#channel | kapat',
-    yrd_u_leaderboard: '[coin | seviye | popülerlik]', yrd_u_rank_no: '<1-6>',
+    yrd_u_leaderboard: '[coin | level | xp | popularity | streak]', yrd_u_rank_no: '<1-6>',
 
     // ---- help: command descriptions ----
     yrd_cmd_yardim: 'Opens this help menu.',
@@ -393,7 +394,7 @@ module.exports = {
     yrd_cmd_tuy_gonder: 'Sends someone a feather to boost their popularity.',
     yrd_cmd_rutbeler: 'Lists all ranks.',
     yrd_cmd_rutbe_bilgi: 'Shows the details of a rank.',
-    yrd_cmd_liderlik: 'Lists the top 10 users.',
+    yrd_cmd_liderlik: 'Shows coin, level, XP, popularity and daily streak leaderboards.',
     yrd_cmd_premium: 'Shows premium membership info and perks.',
     yrd_cmd_premium_ver: 'Gives premium to a user (bot owner only).',
     yrd_cmd_promo_olustur: 'Generates promo codes and sends them via DM (bot owner only).',
@@ -424,5 +425,6 @@ module.exports = {
     yrd_cmd_enable: 'Re-enables a disabled command.',
     yrd_cmd_botlist_kur: 'Sets up the botlist system step by step.',
     yrd_cmd_botlist_degistir: 'Changes the current botlist settings.',
+    yrd_cmd_botekle: 'Submits your bot to the botlist application channel.',
   },
 };

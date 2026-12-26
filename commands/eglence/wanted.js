@@ -1,4 +1,4 @@
-const { AttachmentBuilder } = require('discord.js');
+const { dosyaliMesajGonder } = require('../../utils/tebhos/dosyaGonder');
 const { createCanvas, loadImage } = require('@napi-rs/canvas');
 const { kullaniciBul } = require('../../utils/core/yardimci');
 async function avatarAl(user) {
@@ -28,7 +28,7 @@ function posterOlustur(avatar,user) {
  return c.toBuffer('image/png');
 }
 module.exports.run=async(client,message,args)=>{
- try{const user=(await kullaniciBul(client,args[0]))||message.author,avatar=await avatarAl(user),file=new AttachmentBuilder(posterOlustur(avatar,user),{name:'wanted.png'});
- return message.reply({content:user.id===message.author.id?'🤠 Aranıyorsun!':'🤠 <@'+user.id+'> arananlar listesinde!',files:[file],allowedMentions:{users:[user.id],repliedUser:false}});
+ try{const user=(await kullaniciBul(client,args[0]))||message.author,avatar=await avatarAl(user),buffer=posterOlustur(avatar,user);
+ return dosyaliMesajGonder(message.channel,{content:user.id===message.author.id?'🤠 Aranıyorsun!':'🤠 <@'+user.id+'> arananlar listesinde!',allowedMentions:{users:[user.id],repliedUser:false}},[{attachment:buffer,name:'wanted.png',contentType:'image/png'}]);
  }catch(error){console.error('[WANTED]',error);return message.reply('❌ Wanted posteri oluşturulamadı. Biraz sonra tekrar dene.');}
 };

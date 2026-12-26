@@ -1,4 +1,4 @@
-const { EmbedBuilder, ActionRowBuilder, ButtonBuilder } = require('discord.js');
+const { EmbedBuilder } = require('discord.js');
 const Sunucu = require('../models/Sunucu');
 const Basvuru = require('../models/Basvuru');
 const B = require('../utils/botlist/botlistMesaj');
@@ -75,7 +75,7 @@ module.exports = {
                   yetkili: tr('bl_auto_approve'),
                   tr,
                 });
-                await eskiMesaj.edit({ embeds: [embed], components: [] }).catch(() => {});
+                await eskiMesaj.edit({ embeds: [embed] }).catch(() => {});
               } catch (e) { /* mesaj silinmiş olabilir */ }
             }
             basvuru.durum = 'onaylandi';

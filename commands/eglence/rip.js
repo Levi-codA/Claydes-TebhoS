@@ -1,4 +1,4 @@
-const { AttachmentBuilder } = require('discord.js');
+const { dosyaliMesajGonder } = require('../../utils/tebhos/dosyaGonder');
 const { createCanvas, loadImage } = require('@napi-rs/canvas');
 const { kullaniciBul } = require('../../utils/core/yardimci');
 async function avatarAl(user) {
@@ -29,7 +29,7 @@ function ripGorseli(avatar,user) {
  return c.toBuffer('image/png');
 }
 module.exports.run=async(client,message,args)=>{
- try{const user=(await kullaniciBul(client,args[0]))||message.author,avatar=await avatarAl(user),file=new AttachmentBuilder(ripGorseli(avatar,user),{name:'rip.png'});
- return message.reply({content:user.id===message.author.id?'🪦 Kendi anısına...':'🪦 <@'+user.id+'> anısına...',files:[file],allowedMentions:{users:[user.id],repliedUser:false}});
+ try{const user=(await kullaniciBul(client,args[0]))||message.author,avatar=await avatarAl(user),buffer=ripGorseli(avatar,user);
+ return dosyaliMesajGonder(message.channel,{content:user.id===message.author.id?'🪦 Kendi anısına...':'🪦 <@'+user.id+'> anısına...',allowedMentions:{users:[user.id],repliedUser:false}},[{attachment:buffer,name:'rip.png',contentType:'image/png'}]);
  }catch(error){console.error('[RIP]',error);return message.reply('❌ R.I.P görseli oluşturulamadı. Biraz sonra tekrar dene.');}
 };

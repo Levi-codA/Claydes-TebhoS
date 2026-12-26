@@ -47,7 +47,7 @@ function clientOlustur(adresler) {
     ...tebhos.clientAyarlari(adresler),
   });
   client.on('raw', tebhos.paketDuzelt);
-  tebhos.ozellikUyarisi(client);
+  // TEBHOS'ta bileşen yerine tepki menüleri kullanılır.
 }
 
 function hazirla() {
@@ -64,12 +64,13 @@ function komutlariYukle(klasor) {
     if (!girdi.name.endsWith('.js')) continue;
 
     try {
+      const komutAdi = girdi.name.slice(0, -3).toLowerCase();
       const komut = require(yol);
       if (typeof komut.run !== 'function') {
         console.warn(`[UYARI] ${path.relative(__dirname, yol)} atlandı (run fonksiyonu yok veya dosya boş).`);
         continue;
       }
-      client.commands.set(girdi.name.slice(0, -3).toLowerCase(), komut);
+      client.commands.set(komutAdi, komut);
     } catch (err) {
       console.error(`[HATA] ${path.relative(__dirname, yol)} yüklenemedi:`, err);
     }

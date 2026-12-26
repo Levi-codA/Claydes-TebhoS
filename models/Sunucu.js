@@ -12,6 +12,7 @@ const sunucuSchema = new mongoose.Schema({
 
     otoRoller: [String],
     otoRolLogKanalId: String,
+    otorolPanelMesajId: String,
 
     logKanalId: String,
     hayaletPingKanalId: String,
@@ -29,6 +30,8 @@ const sunucuSchema = new mongoose.Schema({
         yetkiliKanalId: String,
         gelistiriciRolId: String,
         botlarRolId: String,
+        panelMesajId: String,
+        prefix: String,
         aktifMi: Boolean            // yoksa açık sayılır
     },
 

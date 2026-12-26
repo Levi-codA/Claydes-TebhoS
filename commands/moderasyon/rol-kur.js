@@ -1,6 +1,7 @@
-const { EmbedBuilder, PermissionsBitField, ActionRowBuilder, ButtonBuilder, ButtonStyle, ChannelType } = require('discord.js');
+const { EmbedBuilder, PermissionsBitField, ChannelType } = require('discord.js');
 const RolMenu = require('../../models/RolMenu');
 const { hataEmbed } = require('../../utils/core/yardimci');
+const { tepkileriEkle } = require('../../utils/tebhos/tepkiMenu');
 
 const OZEL_EMOJI = /^<a?:\w+:\d+>$/;
 const UNICODE_EMOJI = /\p{Extended_Pictographic}/u;
@@ -75,9 +76,9 @@ module.exports.run = async (client, message, args, config) => {
   const turMsg = await soruSor(config.t('mod_rk_q_type'), 2);
   if (bitti(turMsg)) return iptalEt(bitisMesaji(turMsg));
   const turHam = turMsg.content.trim().toLowerCase();
-  const turMetin = turHam === 'button' ? 'buton' : turHam;
-  if (!['buton', 'emoji'].includes(turMetin)) return iptalEt(config.t('mod_rk_bad_type'));
-  const menuTuru = turMetin;
+  const turMetin = turHam === 'emoji' || turHam === 'emojili' ? 'emoji' : null;
+  if (!turMetin) return iptalEt(config.t('mod_rk_bad_type'));
+  const menuTuru = 'emoji';
   durum.tur = config.t(`mod_rk_type_${menuTuru}`);
   await setupMsg.edit({ embeds: [goster()] }).catch(() => {});
 
@@ -121,8 +122,7 @@ module.exports.run = async (client, message, args, config) => {
 
     let kullanilacakEmoji = emoji;
     if (!emoji || !emojiGecerliMi(emoji)) {
-      if (menuTuru === 'emoji') return iptalEt(config.t('mod_rk_need_emoji', { ad: guildRole.name }));
-      kullanilacakEmoji = '{nokta_emoji}';
+      return iptalEt(config.t('mod_rk_need_emoji', { ad: guildRole.name }));
     }
     if (menuTuru === 'emoji' && kullanilanEmojiler.has(kullanilacakEmoji)) {
       return iptalEt(config.t('mod_rk_dup_emoji', { emoji: kullanilacakEmoji }));
@@ -134,25 +134,13 @@ module.exports.run = async (client, message, args, config) => {
   }
 
   if (kayitliRoller.length === 0) return iptalEt(config.t('mod_rk_no_roles'));
-  if (menuTuru === 'buton' && kayitliRoller.length > 25) return iptalEt(config.t('mod_rk_max_btn'));
-  if (menuTuru === 'emoji' && kayitliRoller.length > 20) return iptalEt(config.t('mod_rk_max_emoji'));
+  if (kayitliRoller.length > 20) return iptalEt(config.t('mod_rk_max_emoji'));
 
   // --- Mesajı hazırla ---
   const gonderilecek = { content: isEmbed ? null : icerik };
   if (isEmbed) gonderilecek.embeds = [new EmbedBuilder().setColor('#2b2d31').setDescription(icerik)];
 
-  if (menuTuru === 'buton') {
-    const satirlar = [];
-    for (let i = 0; i < kayitliRoller.length; i += 5) {
-      const satir = new ActionRowBuilder();
-      for (const r of kayitliRoller.slice(i, i + 5)) {
-        satir.addComponents(new ButtonBuilder().setCustomId(`rolal_${r.rolId}`).setLabel(r.label).setEmoji(r.emoji).setStyle(ButtonStyle.Secondary));
-      }
-      satirlar.push(satir);
-    }
-    gonderilecek.components = satirlar;
-  }
-
+  gonderilecek.content = `${gonderilecek.content || ''}\n\nRol almak için ilgili emojiye tepki ver.`.trim();
   let gonderilenMesaj;
   try {
     gonderilenMesaj = await hedefKanal.send(gonderilecek);
@@ -161,11 +149,7 @@ module.exports.run = async (client, message, args, config) => {
     return iptalEt(config.t('mod_rk_send_fail'));
   }
 
-  if (menuTuru === 'emoji') {
-    for (const r of kayitliRoller) {
-      await gonderilenMesaj.react(r.emoji).catch(() => console.log(`[ROL] ${r.emoji} tepkisi eklenemedi.`));
-    }
-  }
+  await tepkileriEkle(gonderilenMesaj, kayitliRoller.map((r) => r.emoji));
 
   await RolMenu.create({
     guildId: message.guild.id,
