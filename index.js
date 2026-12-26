@@ -47,6 +47,7 @@ function clientOlustur(adresler) {
     ...tebhos.clientAyarlari(adresler),
   });
   client.on('raw', tebhos.paketDuzelt);
+  tebhos.ozellikUyarisi(client);
 }
 
 function hazirla() {
