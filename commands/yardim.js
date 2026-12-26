@@ -1,3 +1,4 @@
+const { davetLinki } = require('../utils/tebhos/uyum');
 const {
   EmbedBuilder,
   ActionRowBuilder,
@@ -89,7 +90,7 @@ function buildMainEmbed(client, prefix, tr) {
         inline: false,
       },
       { name: tr("yrd_cats"), value: catLine, inline: false },
-      { name: tr("yrd_links"), value: `[🔗 ${tr('yrd_invite')}](https://micup.gg/oauth2/authorize?client_id=${client.user.id}&permissions=8&scope=bot%20applications.commands)  ·  [💬 ${tr('yrd_support')}](https://micup.gg)`, inline: false },
+      { name: tr("yrd_links"), value: `[🔗 ${tr('yrd_invite')}](${davetLinki(client.user.id, 8)})  ·  [💬 ${tr('yrd_support')}](https://micup.gg)`, inline: false },
     )
     .setFooter({ text: tr('yrd_footer_main', { bot: client.user.username }), iconURL: client.user.displayAvatarURL() })
     .setTimestamp();

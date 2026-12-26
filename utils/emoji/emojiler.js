@@ -143,7 +143,7 @@ const EMOJILER = {
   makas:      { id: '' },                        // Makas (normal: ✂️)
 
   // ===== BUTONLU EMOJİLER (sadece DÜĞMELERİN üstünde görünür; mesajdaki emojilerden ayrıdır) =====
-  // Micup düğmede özel emojiyi göstermezse buradaki id'leri boş bırak, normal emoji görünür.
+  // Tebhos düğmede özel emojiyi göstermezse buradaki id'leri boş bırak, normal emoji görünür.
   buton_tabanca:   { id: '' },                   // Rulet "Devam" düğmesi (normal: 🔫)
   buton_coin:      { id: '' },                   // Rulet "Çekil" düğmesi (normal: 🪙)
   buton_bjKartCek: { id: '' },                   // Blackjack "Kart çek" düğmesi (normal: ✊)

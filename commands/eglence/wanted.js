@@ -4,14 +4,12 @@ const { kullaniciBul } = require('../../utils/core/yardimci');
 async function avatarAl(user) {
  const url = user.displayAvatarURL({ extension: 'png', size: 512 });
  const adaylar = [
-  url.replace('cdn.discordapp.com', 'media.micup.gg'),
-  url.replace('cdn.discordapp.com', 'cdn.micup.gg'),
   url,
  ];
  for (const aday of adaylar) {
   try { return await loadImage(aday); } catch (error) {}
  }
- throw new Error('Avatar Ship komutundaki Micup/CDN yöntemleriyle yüklenemedi.');
+ throw new Error('Avatar Ship komutundaki Tebhos/CDN yöntemleriyle yüklenemedi.');
 }
 function posterOlustur(avatar,user) {
  const W=1000,H=1400,c=createCanvas(W,H),x=c.getContext('2d');

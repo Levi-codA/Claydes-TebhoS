@@ -1,9 +1,9 @@
-# Claydes Bot v3 (Micup)
+# Claydes Bot v3 (Tebhos)
 
 ## Kurulum
 1. `.env` dosyası oluştur: `BOT_TOKEN=...` ve `MONGO_URI=...`
 2. `config.ornek.json` dosyasını `config.json` olarak kopyala; `prefix` ve `ownerIds` alanlarını düzenle.
-3. Host üzerinde `npm install` ve ardından `npm start` çalıştır. Node.js 18 veya üzeri gerekir.
+3. Host üzerinde `npm install` ve ardından `npm start` çalıştır. Node.js 22 veya üzeri gerekir.
 
 Güncelleme yaparken botu durdur, dosyaları yükle ve `.env`, `config.json` dosyalarını koru.
 
@@ -17,7 +17,7 @@ Güncelleme yaparken botu durdur, dosyaları yükle ve `.env`, `config.json` dos
 
 ## Klasör yapısı
 - `commands/`: komutlar
-- `events/`: Micup/Discord olayları
+- `events/`: Tebhos/Discord olayları
 - `models/`: MongoDB şemaları
 - `utils/core/`: ortak yardımcılar, alias, stil ve emojiler
 - `utils/dil/`: Türkçe ve İngilizce metinler

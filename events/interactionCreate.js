@@ -1,3 +1,4 @@
+const { davetLinki } = require('../utils/tebhos/uyum');
 const {
   EmbedBuilder,
   ActionRowBuilder,
@@ -202,7 +203,7 @@ async function botlistFormu(client, interaction) {
   const embed = B.basvuruEmbed({ guild: interaction.guild, botId, sahipId: interaction.user.id, prefix, tur, tr });
 
   const butonlar = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setLabel(tr('bl_btn_invite')).setURL(`https://micup.gg/oauth2/authorize?client_id=${botId}&permissions=0&scope=bot%20applications.commands`).setStyle(ButtonStyle.Link),
+    new ButtonBuilder().setLabel(tr('bl_btn_invite')).setURL(davetLinki(botId)).setStyle(ButtonStyle.Link),
     new ButtonBuilder().setCustomId(`botlist_onayla_${interaction.user.id}_${botId}`).setLabel(tr('bl_btn_approve')).setStyle(ButtonStyle.Success),
     new ButtonBuilder().setCustomId(`botlist_reddet_${interaction.user.id}_${botId}`).setLabel(tr('bl_btn_reject')).setStyle(ButtonStyle.Danger)
   );
@@ -261,7 +262,7 @@ async function rolAl(interaction) {
   const rolId = interaction.customId.split('_')[1];
   const tr = await dilAl(interaction.guildId);
 
-  // Micup 3 saniye kuralı için anında yanıt ver
+  // Tebhos 3 saniye kuralı için anında yanıt ver
   await interaction.reply({ content: tr('ekn_ev_role_checking'), flags: EPHEMERAL }).catch(() => {});
 
   try {

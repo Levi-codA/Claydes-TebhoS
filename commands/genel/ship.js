@@ -67,8 +67,6 @@ function kutu(ctx, x, y, w, h, r) {
 
 async function avatarYukle(url) {
   const adaylar = [
-    url.replace('cdn.discordapp.com', 'media.micup.gg'),
-    url.replace('cdn.discordapp.com', 'cdn.micup.gg'),
     url,
   ];
   for (const aday of adaylar) {

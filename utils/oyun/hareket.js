@@ -6,7 +6,7 @@ const SERVISLER = [
   { ad: 'nekos.best', adres: (k) => `https://nekos.best/api/v2/${k}`, oku: (j) => j?.results?.[0]?.url },
   { ad: 'waifu.pics', adres: (k) => `https://api.waifu.pics/sfw/${k === 'punch' ? 'bonk' : k}`, oku: (j) => j?.url },
 ];
-const UA = { 'User-Agent': 'ClaydesBot/3.0 (Micup bot)' };
+const UA = { 'User-Agent': 'ClaydesBot/3.0 (Tebhos bot)' };
 const MAX_BOYUT = 8 * 1024 * 1024;
 
 async function getir(url, ms, okuyucu) {

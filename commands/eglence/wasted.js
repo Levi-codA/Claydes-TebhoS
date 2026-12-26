@@ -5,8 +5,6 @@ const { kullaniciBul } = require('../../utils/core/yardimci');
 async function avatarYukle(user) {
   const url=user.displayAvatarURL({extension:'png',size:512});
   const adaylar=[
-    url.replace('cdn.discordapp.com','media.micup.gg'),
-    url.replace('cdn.discordapp.com','cdn.micup.gg'),
     url
   ];
   for(const aday of adaylar){try{return await loadImage(aday);}catch(error){}}

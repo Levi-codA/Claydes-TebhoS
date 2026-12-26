@@ -22,7 +22,7 @@ process.on('unhandledRejection', (err) => console.error('[HATA] İşlenmeyen sö
 process.on('uncaughtException', (err) => console.error('[HATA] Yakalanmayan hata (uncaughtException):', err));
 
 if (!TOKEN) {
-  console.error('[HATA] .env dosyasında BOT_TOKEN bulunamadı. Micup bot tokenını yazın.');
+  console.error('[HATA] .env dosyasında BOT_TOKEN bulunamadı. Tebhos bot tokenını yazın.');
   process.exit(1);
 }
 if (!MONGO_URI) {
@@ -30,7 +30,11 @@ if (!MONGO_URI) {
   process.exit(1);
 }
 
-const client = new Client({
+const tebhos = require('./utils/tebhos/uyum');
+
+let client;
+function clientOlustur(adresler) {
+  client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildMessages,
@@ -40,9 +44,12 @@ const client = new Client({
   ],
   // Bot yeniden başladıktan sonra eski mesajlara atılan tepkiler/silinen mesajlar da algılansın diye
   partials: [Partials.Message, Partials.Channel, Partials.Reaction, Partials.User],
-  rest: { api: 'https://api.tebhos.com', version: '1' },
-});
+    ...tebhos.clientAyarlari(adresler),
+  });
+  client.on('raw', tebhos.paketDuzelt);
+}
 
+function hazirla() {
 client.on(Events.Error, (err) => console.error('[CLIENT HATASI]', err));
 
 // --- KOMUT YÜKLEYİCİ ---
@@ -108,6 +115,7 @@ client.once(Events.ClientReady, () => {
   durumGuncelle();
   setInterval(durumGuncelle, 15000);
 });
+}
 
 // --- VERİTABANINA BAĞLAN VE BOTU BAŞLAT ---
 (async () => {
@@ -122,6 +130,9 @@ client.once(Events.ClientReady, () => {
   // Başvuru indeksini (botId + guildId) güncelle; eski "botId tek başına benzersiz" indeksini kaldırır
   try { await require('./models/Basvuru').syncIndexes(); }
   catch (err) { console.error('[DB] Basvuru indeksleri güncellenemedi:', err.message); }
+
+  clientOlustur(await tebhos.adresleriAl());
+  hazirla();
 
   try {
     await client.login(TOKEN);

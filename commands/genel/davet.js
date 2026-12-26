@@ -1,8 +1,9 @@
+const { davetLinki } = require('../../utils/tebhos/uyum');
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 
 module.exports.run = async (client, message, args, config) => {
   const tr = config.t;
-  const link = (perm) => `https://micup.gg/oauth2/authorize?client_id=${client.user.id}&permissions=${perm}&scope=bot%20applications.commands`;
+  const link = (perm) => davetLinki(client.user.id, perm);
 
   const embed = new EmbedBuilder()
     .setColor('#3498DB')

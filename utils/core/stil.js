@@ -3,7 +3,7 @@
 // ==========================================================
 // Başlık stili:
 //   'kalin'  -> **Yazı**   (her yerde çalışır, varsayılan)
-//   'baslik' -> ## Yazı    (büyük başlık; Micup markdown başlıklarını (#) destekliyorsa bunu seç)
+//   'baslik' -> ## Yazı    (büyük başlık; Tebhos markdown başlıklarını (#) destekliyorsa bunu seç)
 const STIL = 'kalin';
 // ==========================================================
 

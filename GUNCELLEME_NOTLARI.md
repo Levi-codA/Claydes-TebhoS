@@ -32,4 +32,4 @@
 - 92 JavaScript dosyasının tamamı `node --check` ile sözdizimi kontrolünden geçti.
 - Örnek config JSON olarak doğrulandı.
 - Türkçe ve İngilizce çeviri anahtarları sayıca eşit ve eksiksiz kontrol edildi.
-- Canlı Micup/Discord ve MongoDB bağlantısı bu ortamda test edilemedi.
+- Canlı Tebhos/Discord ve MongoDB bağlantısı bu ortamda test edilemedi.
