@@ -1,5 +1,6 @@
 const { EmbedBuilder } = require('discord.js');
 const eko = require('../../utils/ekonomi/ekonomi');
+const orman = require('../../utils/ekonomi/orman');
 const { katalog } = require('../../utils/ekonomi/market');
 const { baslik, yazar } = require('../../utils/core/stil');
 const { E, MARKET_GORSEL } = require('../../utils/core/emojiler');
@@ -30,12 +31,16 @@ function satirlar(urun, tr, dil, sayi) {
     const b = urun.balta;
     return `**${urun.no}** • ${urun.emoji} **${ad}**\n> 💰 ${tr('mk_price')}: **${sayi(urun.fiyat)}** ${E.coin} • 🔧 ${tr('mk_uses')}: **${b.hak}**\n> 🪵 ${tr('mk_wood')}: ${sayi(b.odun[0])} – ${sayi(b.odun[1])} • 🔮 XP: ${b.xp[0]}–${b.xp[1]}`;
   }
+  if (urun.tur === 'kasa') {
+    const sans = Object.entries(urun.kasa.sans).filter(([, v]) => v > 0).map(([n, v]) => `${orman.NADIRLIK[n].emoji} %${v}`).join(' • ');
+    return `**${urun.no}** • ${urun.emoji} **${ad}**\n> 💰 ${tr('mk_price')}: **${sayi(urun.fiyat)}** ${E.coin}\n> 🎲 ${tr('mk_chance')}: ${sans}`;
+  }
   return `**${urun.no}** • ${urun.emoji} **${ad}**\n> 💰 ${tr('mk_price')}: **${sayi(urun.fiyat)}** ${E.coin} • 🦋 +${urun.puan} ${tr('mk_pop')}`;
 }
 
 function kategoriEmbed(client, kategori, tr, config, bakiye) {
   const liste = kategori.urunler.map((u) => satirlar(u, tr, config.dil, eko.sayi)).join('\n\n');
-  const ipucu = tr(kategori.id === 'pop' ? 'mk_hint_pop' : 'mk_hint', { p: config.prefix });
+  const ipucu = tr(kategori.id === 'pop' ? 'mk_hint_pop' : kategori.id === 'kasa' ? 'mk_hint_crate' : 'mk_hint', { p: config.prefix }) + (kategori.id === 'kasa' ? `\n${tr('mk_crate_note')}` : '');
   return new EmbedBuilder()
     .setColor('#5865F2')
     .setAuthor(yazar(client, tr('t_market')))

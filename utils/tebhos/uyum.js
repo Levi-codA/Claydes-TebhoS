@@ -22,6 +22,8 @@ function clientAyarlari(adresler) {
 
 // Tebhos sunucu bilgisini "properties" içinde gönderir; discord.js üst seviyede bekler
 function paketDuzelt(paket) {
+  // Teşhis: emojileri kimin sildiğini görmek için
+  if (paket?.t?.startsWith('MESSAGE_REACTION_REMOVE')) console.log(`[TEŞHİS] ${paket.t} kullanıcı=${paket.d?.user_id || '-'} emoji=${paket.d?.emoji?.name || '-'} mesaj=${paket.d?.message_id}`);
   // discord.js giriş sırasında "application" bilgisini bekler; Tebhos göndermiyor
   if (paket?.t === 'READY' && paket.d && !paket.d.application) paket.d.application = { id: paket.d.user.id, flags: 0 };
   if (!paket || !['GUILD_CREATE', 'GUILD_UPDATE'].includes(paket.t)) return;

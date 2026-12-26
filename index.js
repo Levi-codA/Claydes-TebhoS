@@ -47,6 +47,9 @@ function clientOlustur(adresler) {
     ...tebhos.clientAyarlari(adresler),
   });
   client.on('raw', tebhos.paketDuzelt);
+  // Butonlu komutlar (bj, crash, rulet, xox): butonları numaralı emojiye çevirir
+  const arayuz = require('./utils/tebhos/arayuz');
+  arayuz.kur(client, arayuz.mongoDepo());
   // TEBHOS'ta bileşen yerine tepki menüleri kullanılır.
 }
 

@@ -17,6 +17,10 @@ const KATEGORILER = [
     urunler: () => orman.BALTALAR.map((b) => ({ tur: 'balta', id: b.id, ad: b.ad, adEn: b.adEn, emoji: b.emoji, fiyat: b.fiyat, balta: b })),
   },
   {
+    id: 'kasa', emoji: '📦', ad: 'cat_kasa', aciklama: 'cat_kasa_d',
+    urunler: () => orman.KASALAR.map((k) => ({ tur: 'kasa', id: k.id, ad: k.ad, adEn: k.adEn, emoji: k.emoji, fiyat: k.fiyat, kasa: k })),
+  },
+  {
     id: 'pop', emoji: '🦋', ad: 'cat_pop', aciklama: 'cat_pop_d',
     urunler: () => Object.entries(ITEMLER).map(([id, i]) => ({ tur: 'pop', id, ad: i.ad, adEn: i.adEn, emoji: i.emoji, fiyat: i.fiyat, puan: i.puan })),
   },

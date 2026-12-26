@@ -8,11 +8,11 @@ module.exports.run = async (client, message, args, config) => {
     .setColor('#3498DB')
     .setAuthor({ name: `${client.user.username} | ${tr('inv_title')}`, iconURL: client.user.displayAvatarURL() })
     .setThumbnail(client.user.displayAvatarURL({ size: 256 }))
-    .setDescription(`${tr('inv_desc')}
-
-🔗 **8 Perm:** ${link(8)}
-
-🔗 **0 Perm:** ${link(0)}`)
+    .setDescription(tr('inv_desc'))
+    .addFields(
+      { name: tr('inv_8'), value: tr('inv_8_link', { url: link(8) }), inline: false },
+      { name: tr('inv_0'), value: tr('inv_0_link', { url: link(0) }), inline: false },
+    )
     .setFooter({ text: tr('used_footer', { tag: message.author.tag }) });
   return message.reply({ embeds: [embed], allowedMentions: { repliedUser: false } });
 };

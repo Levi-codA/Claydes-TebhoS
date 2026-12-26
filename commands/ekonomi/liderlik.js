@@ -60,7 +60,7 @@ async function siralamaVerisi(client, tur, sayfa, prefix, userId) {
     const user = await client.users.fetch(k.userId).catch(() => null);
     const ad = user?.globalName || user?.username || `Kullanıcı-${String(k.userId).slice(-5)}`;
     const rozet = sira <= 3 ? MADALYALAR[sira - 1] : `**${sira}.**`;
-    const isaret = k.userId === userId ? ' ◀️ **Sen**' : '';
+    const isaret = k.userId === userId ? ' *(sen)*' : '';
     return `${rozet} **${ad}** — ${tur.yaz(k)}${isaret}`;
   }));
 
@@ -78,11 +78,10 @@ async function siralamaVerisi(client, tur, sayfa, prefix, userId) {
     .setColor(0xF1C40F)
     .setAuthor({ name: `${tur.emoji} Claydes • Global Liderlik`, iconURL: client.user.displayAvatarURL() })
     .setTitle(tur.ad)
-    .setDescription(`${aciklama}\n\n**${baslangic}-${bitis} / ${eko.sayi(toplam)}** kullanıcı gösteriliyor.`)
+    .setDescription(`${aciklama}\n\n**${baslangic}-${bitis} / ${eko.sayi(toplam)}** arası kullanıcı gösteriliyor.`)
     .addFields(
-      { name: '📍 Senin konumun', value: benimSiram ? `**#${eko.sayi(benimSiram)}** sıradasın.` : 'Bu kategoride henüz puanın bulunmuyor.', inline: true },
+      { name: '📍 Senin konumun', value: benimSiram ? `**${eko.sayi(benimSiram)}.** sıradasın.` : 'Bu kategoride henüz puanın bulunmuyor.', inline: true },
       { name: '📄 Sayfa', value: `**${aktifSayfa} / ${toplamSayfa}**`, inline: true },
-      { name: '🏆 İlk üç', value: '🥇 1. • 🥈 2. • 🥉 3.', inline: true },
     )
     .addFields({ name: '📚 Kategoriler', value: '🪙 Coin  •  ⭐ Seviye  •  ✨ XP  •  🦋 Popülerlik  •  🔥 Günlük seri', inline: false })
     .setFooter({ text: `${prefix}sıralama [coin/seviye/xp/popülerlik/seri] [sayfa] • Kategori ve sayfa için tepkileri kullan.` })

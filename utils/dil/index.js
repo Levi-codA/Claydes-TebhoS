@@ -31,7 +31,7 @@ const S = {
     rank_title: 'Rütbe', rank_desc: '**{seviye}** Seviyesine ulaştın ve rütbe atladın!', lbl_new_rank: 'Alınan Rütbe', lbl_rank_reward: 'Verilen Ödül',
     mine_title: 'Maden Kazma', mine_ok: 'Maden kazma başarılı oldu!\nYeni bir kazmaya ne dersin? `{p}market`',
     lbl_earned: 'Kazanılan Para', lbl_pick: 'Kullanılan Kazma', lbl_xp: 'Kazanılan Xp', xp_gained: '**{xp}** xp kazandın!', lbl_uses: 'Kullanım Hakkı',
-    mine_broke: 'Hay aksi!, **{kazma}** kırıldı!\nYeni kazmalara bakmak için: `{p}market`',
+    mine_broke: 'Hay aksi! **{kazma}** kırıldı!\nYeni kazmalara bakmak için: `{p}market`',
     mine_none: '{kazma_emoji} Kazman yok! `{p}market` yazarak bir kazma alabilirsin.',
     used_footer: '{tag} Kullandı!',
     card_balance: 'Bakiye', card_global_rank: 'Genel Sıra', card_coin_rank: "Coin'de #{n}", card_streak: '{n} gün seri',
@@ -70,7 +70,7 @@ const S = {
     bj_lose: '{kafatasi_emoji} Kaybettin! **-{kayip}** {coin_emoji}', bj_bust: '💥 Battın! **-{kayip}** {coin_emoji}', bj_push: '{elsikisma_emoji} Berabere! Bahsin iade edildi.',
     // ---- Rulet ----
     rl_title: 'Rulet', rl_bet: 'Bahis', rl_now: 'Şuan', rl_bullets: 'Mermiler', rl_go: 'Devam et', rl_out: 'Çekil',
-    rl_dead: '{kafatasi_emoji} Vurulduun! **-{kayip}** {coin_emoji}', rl_cash: '{coin_emoji} Çekildin! **+{kazanc}** {coin_emoji} kazandın (toplam {toplam})',
+    rl_dead: '{kafatasi_emoji} Vuruldun! **-{kayip}** {coin_emoji}', rl_cash: '{coin_emoji} Çekildin! **+{kazanc}** {coin_emoji} kazandın (toplam {toplam})',
     rl_all: '{kupa_emoji} Tüm mermileri atlattın! **+{kazanc}** {coin_emoji} kazandın (toplam {toplam})', rl_refund: '↩️ Süre doldu, bahsin iade edildi.',
     // ---- Taş Kağıt Makas ----
     tkm_title: 'Taş, Kağıt, Makas!', tkm_you: 'Sen', tkm_bot: 'Bot', tkm_choose: 'Seçimini yap!',

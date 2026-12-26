@@ -11,7 +11,7 @@ const P = {
   // ---- Ağaç kesme ----
   chop_title: ['Ağaç Kesme', 'Woodcutting'], chop_ok: ['Ağaç kesme başarılı oldu!\nKestiğin odunu satmak için: `{p}odun-sat`', 'Chopping was successful!\nSell your wood with: `{p}odun-sat`'],
   lbl_wood: ['Kesilen Odun', 'Wood Chopped'], lbl_axe: ['Kullanılan Balta', 'Axe Used'],
-  chop_broke: ['Hay aksi!, **{balta}** kırıldı!\nYeni baltalara bakmak için: `{p}market`', 'Oh no! Your **{balta}** broke!\nCheck new axes with: `{p}market`'],
+  chop_broke: ['Hay aksi! **{balta}** kırıldı!\nYeni baltalara bakmak için: `{p}market`', 'Oh no! Your **{balta}** broke!\nCheck new axes with: `{p}market`'],
   chop_none: ['{agac_emoji} Baltan yok! `{p}market` yazarak bir balta alabilirsin.', '{agac_emoji} You have no axe! Buy one with `{p}market`.'],
 
   // ---- Odun satma ----
