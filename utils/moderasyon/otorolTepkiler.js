@@ -23,6 +23,7 @@ async function mesajIste(channel, userId, prompt, time = 60000) {
 }
 
 async function isle(client, reaction, user) {
+  let panelTepkisi = false; // yalnızca gerçek otorol panelinde tepki silinir
   try {
     if (user?.partial) user = await user.fetch();
     if (!user || user.bot) return;
@@ -36,6 +37,7 @@ async function isle(client, reaction, user) {
 
     const sunucu = await Sunucu.findOne({ guildId, otorolPanelMesajId: message.id });
     if (!sunucu) return;
+    panelTepkisi = true;
 
     const guild = client.guilds.cache.get(guildId);
     if (!guild) return;
@@ -88,7 +90,7 @@ async function isle(client, reaction, user) {
   } catch (error) {
     console.error('[OTOROL TEPKİ]', error);
   } finally {
-    if (user?.id) await reaction?.users?.remove(user.id).catch(() => {});
+    if (panelTepkisi) await reaction.users.remove(user.id).catch(() => {});
   }
 }
 

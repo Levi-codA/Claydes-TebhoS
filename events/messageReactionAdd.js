@@ -6,6 +6,7 @@ const { isle: otorolTepkisi } = require('../utils/moderasyon/otorolTepkiler');
 module.exports = {
   name: 'messageReactionAdd',
   async execute(client, reaction, user) {
+    if (user.id === client.user.id) return; // botun kendi eklediği emojiler
     // Önce açık menüleri işle. Promise.allSettled kullanımı aynı tepkinin
     // birden fazla sisteme eşzamanlı gitmesine ve gerçek hataların kaybolmasına yol açıyordu.
     try {
