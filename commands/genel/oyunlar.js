@@ -30,7 +30,7 @@ async function panelEmbed(guild, notice = '', listMode = false) {
   const embed = new EmbedBuilder()
     .setColor(records.length ? 0x57f287 : 0x5865f2)
     .setTitle('🎮 Oyun Sistemleri')
-    .setDescription(`${description}\n\n📋 Kurulu oyunları listele\n🗑️ Tüm oyun ayarlarını sıfırla${notice ? `\n\n✅ ${notice}` : ''}`)
+    .setDescription(`${description}\n\n📋 Kurulu oyunları listele\n🗑️ Tüm oyun ayarlarını sıfırla${notice ? `\n\n${notice}` : ''}`)
     .setFooter({ text: 'Tepki menüsü • Yalnızca paneli açan yönetici işlem yapabilir.' });
   return embed;
 }
@@ -88,31 +88,33 @@ module.exports.run = async (client, message) => {
           time: 60000,
           errors: ['time'],
         }).catch(() => null);
-        if (!collected?.size) {
-          await prompt.edit('⌛ Kanal seçimi zaman aşımına uğradı. Panelden yeniden deneyebilirsin.').catch(() => {});
-        } else {
-          const answer = collected.first();
-          const raw = answer.content.trim();
-          if (['iptal', 'cancel'].includes(raw.toLocaleLowerCase('tr-TR'))) {
-            await prompt.edit('İşlem iptal edildi.').catch(() => {});
-          } else {
-            const id = answer.mentions.channels.first()?.id || (raw.match(/^\d{15,25}$/) || [])[0];
+        const answer = collected?.first();
+        const raw = answer?.content.trim() || '';
+        const iptal = ['iptal', 'cancel'].includes(raw.toLocaleLowerCase('tr-TR'));
+        const id = answer?.mentions.channels.first()?.id || (raw.match(/^\d{15,25}$/) || [])[0];
+        let sonuc;
+        try {
+          if (!answer) sonuc = '⌛ Kanal seçimi zaman aşımına uğradı. Panelden yeniden deneyebilirsin.';
+          else if (iptal) sonuc = 'İşlem iptal edildi.';
+          else {
             const channel = id ? (message.guild.channels.cache.get(id) || await message.guild.channels.fetch(id).catch(() => null)) : null;
-            if (!channelOk(channel)) {
-              await prompt.edit('❌ Geçerli bir metin kanalı etiketlenmedi. Panelden tekrar deneyebilirsin.').catch(() => {});
+            const perms = channelOk(channel) ? channel.permissionsFor(message.guild.members.me) : null;
+            if (!channelOk(channel)) sonuc = '❌ Geçerli bir metin kanalı etiketlenmedi. Panelden tekrar deneyebilirsin.';
+            else if (!perms?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.EmbedLinks])) {
+              sonuc = '❌ Botun bu kanalda Görüntüle, Mesaj Gönder ve Bağlantı Yerleştir izinleri olmalı.';
             } else {
-              const me = message.guild.members.me;
-              const perms = channel.permissionsFor(me);
-              if (!perms?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.EmbedLinks])) {
-                await prompt.edit('❌ Botun bu kanalda Görüntüle, Mesaj Gönder ve Bağlantı Yerleştir izinleri olmalı.').catch(() => {});
-              } else {
-                await kanalAta(message.guild, channel, game.key);
-                await prompt.edit(`✅ ${game.label} oyunu ${channel} kanalına kuruldu.`).catch(() => {});
-              }
+              await kanalAta(message.guild, channel, game.key);
+              sonuc = `✅ ${game.label} oyunu ${channel} kanalına kuruldu.`;
             }
           }
+        } finally {
+          // Kurulum mesajları kanalda kalmasın (başkasının mesajını silmek "Mesajları Yönet" izni ister)
+          await prompt.delete().catch(() => {});
+          if (answer && (id || iptal)) {
+            await answer.delete().catch((err) => console.warn('[OYUN PANELİ] Cevap mesajı silinemedi:', err.message));
+          }
         }
-        await panel.edit({ embeds: [await panelEmbed(message.guild)] });
+        await panel.edit({ embeds: [await panelEmbed(message.guild, sonuc)] });
       } else if (emoji === '📋') {
         await panel.edit({ embeds: [await panelEmbed(message.guild, '', true)] });
       } else if (emoji === '🗑️') {
@@ -124,13 +126,13 @@ module.exports.run = async (client, message) => {
           time: 30000,
         }).catch(() => null);
         const selected = confirmation?.first()?.emoji.name;
+        let sonuc = 'İşlem iptal edildi veya zaman aşımına uğradı.';
         if (selected === '✅') {
           await Oyun.deleteMany({ guildId: message.guild.id });
-          await confirm.edit('✅ Tüm oyun ayarları sıfırlandı.');
-        } else {
-          await confirm.edit('İşlem iptal edildi veya zaman aşımına uğradı.').catch(() => {});
+          sonuc = '✅ Tüm oyun ayarları sıfırlandı.';
         }
-        await panel.edit({ embeds: [await panelEmbed(message.guild)] });
+        await confirm.delete().catch(() => {});
+        await panel.edit({ embeds: [await panelEmbed(message.guild, sonuc)] });
       }
     } catch (err) {
       console.error('[OYUN PANELİ] Tepki işlemi başarısız:', err);

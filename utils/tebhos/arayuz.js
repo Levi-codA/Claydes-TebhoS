@@ -45,7 +45,10 @@ function govdeKur(durum) {
   const embeds = [...(durum.embeds || [])];
   let content = durum.content || '';
   if (liste) {
-    if (embeds.length < 10) embeds.push({ description: liste.slice(0, 4000) });
+    // Ayrı embed açmadan son embed'in açıklamasının altına yazılır
+    const son = embeds[embeds.length - 1];
+    const birlesik = son ? [son.description, liste].filter(Boolean).join('\n\n') : '';
+    if (son && birlesik.length <= 4096) embeds[embeds.length - 1] = { ...son, description: birlesik };
     else content = `${content}\n${liste}`.trim().slice(0, 2000);
   }
   return { content, embeds };

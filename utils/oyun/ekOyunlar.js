@@ -142,6 +142,7 @@ async function startHangman(channel, game, tr) {
   await game.save();
   const sent = await hangmanMesajiGonder(channel, state, tr);
   game.state.messageId = sent.id;
+  game.markModified('state');
   await game.save();
 }
 
@@ -153,7 +154,8 @@ async function hizliYeniMenu(channel, game, tr, content) {
     handler: async () => {
       const Oyun = require('../../models/Oyun');
       const latest = await Oyun.findOne({ guildId: game.guildId, type: 'hizliYaz' });
-      if (!latest || latest.state?.active) return;
+      // Süresi geçmiş ama "aktif" kalmış eski kayıtlar yeni turu engellemesin
+      if (!latest || (latest.state?.active && Date.now() <= latest.state.expiresAt)) return;
       await startQuick(channel, latest, tr);
     },
   });
@@ -183,6 +185,7 @@ async function startQuick(channel, game, tr) {
     { attachment: quickImage(word, tr), name: 'hizli-yaz.png', contentType: 'image/png' },
   ]);
   game.state.messageId = sent.id;
+  game.markModified('state');
   await game.save();
 
   clearTimeout(timers.get(game.guildId));
@@ -192,6 +195,7 @@ async function startQuick(channel, game, tr) {
       const latest = await Oyun.findOne({ guildId: game.guildId, type: 'hizliYaz' });
       if (!latest?.state?.active || latest.state.round !== state.round) return;
       latest.state.active = false;
+      latest.markModified('state');
       await latest.save();
       const result = embed(
         isEn(tr) ? '⏱️ Time is up!' : '⏱️ Süre doldu!',
@@ -326,6 +330,7 @@ async function mesajIsle(message, game, tr) {
     const old = state.messageId ? await message.channel.messages.fetch(state.messageId).catch(() => null) : null;
     const sent = await hangmanMesajiGonder(message.channel, state, tr);
     game.state.messageId = sent.id;
+    game.markModified('state');
     await game.save();
     if (old) await old.delete().catch(() => {});
   }
