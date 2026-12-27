@@ -15,7 +15,6 @@ const KATEGORILER = {
     ['satın-al', 'satin_al', 'buy'], ['kazmalar', 'kazmalar', null], ['vote', 'vote', null], ['promo', 'promo', 'code'],
     ['gül-gönder', 'gul_gonder', 'user_note'], ['tüy-gönder', 'tuy_gonder', 'user_note'], ['rütbeler', 'rutbeler', null],
     ['rütbe-bilgi', 'rutbe_bilgi', 'rank_no'], ['liderlik / sıralama', 'liderlik', 'leaderboard'], ['premium', 'premium', null],
-    ['premium-ver', 'premium_ver', 'user_days'], ['promo-olustur', 'promo_olustur', 'promo_create'], ['promo-liste', 'promo_liste', null], ['promo-sil', 'promo_sil', 'code'],
   ] },
   eglence: { emoji: '🎉', color: 0xFF69B4, commands: [
     ['ship', 'ship', 'user'], ['yumruk-at', 'yumruk_at', 'user'], ['öp', 'op', 'user'],

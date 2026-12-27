@@ -1,3 +1,4 @@
+const bakim = require('../utils/core/bakim');
 const { EmbedBuilder } = require('discord.js');
 const { tepkiEkle } = require('../utils/tebhos/tepkiMenu');
 const Sunucu = require('../models/Sunucu');
@@ -237,11 +238,18 @@ module.exports = {
       console.error('Kapatma sistemi okuma hatası:', e);
     }
 
+    // --- BAKIM MODU ---
+    const bakimYazisi = await bakim.engel(komutAdi, message.channel.id).catch((e) => { console.error('[BAKIM]', e.message); return null; });
+
     // --- KOMUT BEKLEMESİ (spam koruması) ---
     const simdi = Date.now();
     if ((komutSogutma.get(message.author.id) || 0) > simdi - 1000) return;
     komutSogutma.set(message.author.id, simdi);
     if (komutSogutma.size > 5000) komutSogutma.clear();
+
+    if (bakimYazisi) {
+      return message.reply({ content: bakimYazisi, allowedMentions: { repliedUser: false } }).catch(() => {});
+    }
 
     // --- KOMUTU ÇALIŞTIR ---
     try {
