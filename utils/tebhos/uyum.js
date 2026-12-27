@@ -24,6 +24,11 @@ function clientAyarlari(adresler) {
 function paketDuzelt(paket) {
   // Teşhis: emojileri kimin sildiğini görmek için
   if (paket?.t?.startsWith('MESSAGE_REACTION_REMOVE')) console.log(`[TEŞHİS] ${paket.t} kullanıcı=${paket.d?.user_id || '-'} emoji=${paket.d?.emoji?.name || '-'} mesaj=${paket.d?.message_id}`);
+  if (paket?.t === 'MESSAGE_REACTION_ADD') {
+    const e = paket.d?.emoji || {};
+    const kod = [...(e.name || '')].map((c) => c.codePointAt(0).toString(16)).join('-');
+    console.log(`[TEŞHİS] MESSAGE_REACTION_ADD kullanıcı=${paket.d?.user_id || '-'} emoji=${e.name || '-'} (${kod}) id=${e.id || '-'} sunucu=${paket.d?.guild_id || '-'} mesaj=${paket.d?.message_id}`);
+  }
   // discord.js giriş sırasında "application" bilgisini bekler; Tebhos göndermiyor
   if (paket?.t === 'READY' && paket.d && !paket.d.application) paket.d.application = { id: paket.d.user.id, flags: 0 };
   if (!paket || !['GUILD_CREATE', 'GUILD_UPDATE'].includes(paket.t)) return;

@@ -10,11 +10,11 @@ const ODUN_FIYAT = 20; // 1 odun = 20 coin
 
 // Balta numaraları (markette sırayla verilir). `odun` = bir kesimde çıkan odun aralığı.
 const BALTALAR = [
-  { id: 'tahta', ad: 'Tahta Balta', adEn: 'Wooden Axe', emoji: '🪵', fiyat: 500, hak: 15, odun: [10, 30], xp: [2, 4] },
-  { id: 'tas', ad: 'Taş Balta', adEn: 'Stone Axe', emoji: '🪨', fiyat: 25000, hak: 25, odun: [60, 150], xp: [4, 6] },
-  { id: 'demir', ad: 'Demir Balta', adEn: 'Iron Axe', emoji: '⛓️', fiyat: 100000, hak: 30, odun: [200, 600], xp: [6, 9] },
-  { id: 'elmas', ad: 'Elmas Balta', adEn: 'Diamond Axe', emoji: '💎', fiyat: 500000, hak: 40, odun: [1000, 3000], xp: [8, 12] },
-  { id: 'kromatik', ad: 'Kromatik Balta', adEn: 'Chromatic Axe', emoji: '🌈', fiyat: 2000000, hak: 50, odun: [5000, 15000], xp: [8, 14] },
+  { id: 'tahta', ad: 'Tahta Balta', adEn: 'Wooden Axe', emoji: '🪵', fiyat: 1000, hak: 15, odun: [3, 12], xp: [2, 4] },
+  { id: 'tas', ad: 'Taş Balta', adEn: 'Stone Axe', emoji: '🪨', fiyat: 30000, hak: 25, odun: [45, 135], xp: [4, 6] },
+  { id: 'demir', ad: 'Demir Balta', adEn: 'Iron Axe', emoji: '⛓️', fiyat: 150000, hak: 30, odun: [175, 525], xp: [6, 9] },
+  { id: 'elmas', ad: 'Elmas Balta', adEn: 'Diamond Axe', emoji: '💎', fiyat: 750000, hak: 40, odun: [700, 2100], xp: [8, 12] },
+  { id: 'kromatik', ad: 'Kromatik Balta', adEn: 'Chromatic Axe', emoji: '🌈', fiyat: 3000000, hak: 50, odun: [2250, 6750], xp: [8, 14] },
 ];
 
 // Nadirlik seviyeleri
@@ -49,9 +49,9 @@ const ESYALAR = [
 
 // Kasalar: şans = nadirlik ağırlıkları (toplamı 100)
 const KASALAR = [
-  { id: 'bronz', ad: 'Bronz Kasa', adEn: 'Bronze Crate', emoji: '📦', fiyat: 5000, sans: { siradan: 70, nadir: 25, destansi: 5, efsanevi: 0 } },
-  { id: 'gumus', ad: 'Gümüş Kasa', adEn: 'Silver Crate', emoji: '📦', fiyat: 50000, sans: { siradan: 40, nadir: 38, destansi: 18, efsanevi: 4 } },
-  { id: 'altin', ad: 'Altın Kasa', adEn: 'Gold Crate', emoji: '📦', fiyat: 500000, sans: { siradan: 10, nadir: 40, destansi: 35, efsanevi: 15 } },
+  { id: 'bronz', ad: 'Bronz Kasa', adEn: 'Bronze Crate', emoji: '📦', fiyat: 10000, sans: { siradan: 70, nadir: 25, destansi: 5, efsanevi: 0 } },
+  { id: 'gumus', ad: 'Gümüş Kasa', adEn: 'Silver Crate', emoji: '📦', fiyat: 100000, sans: { siradan: 40, nadir: 38, destansi: 18, efsanevi: 4 } },
+  { id: 'altin', ad: 'Altın Kasa', adEn: 'Gold Crate', emoji: '📦', fiyat: 1000000, sans: { siradan: 10, nadir: 40, destansi: 35, efsanevi: 15 } },
 ];
 
 const adGetir = (o, dil) => (dil === 'en' && o.adEn ? o.adEn : o.ad);

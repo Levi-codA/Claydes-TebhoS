@@ -4,7 +4,7 @@ const { EmbedBuilder } = require('discord.js');
 const { uyariEmbed } = require('../../utils/core/yardimci');
 
 const BEKLEME = 24 * 60 * 60 * 1000;
-const SERI_BONUS = 100; // seri başına eklenen bonus coin
+const SERI_BONUS = 50; // seri başına eklenen bonus coin
 const SERI_MAKS = 30; // bonus en fazla bu kadar günlük seriye kadar artar
 
 // 7 günlük seri çubuğu: ▰▰▰▱▱▱▱
@@ -26,7 +26,7 @@ module.exports.run = async (client, message, args, config) => {
   // Seri: önceki ödül 48 saat içindeyse devam eder, yoksa 1'den başlar
   const seri = eko.seriGetir(k, simdi) + 1;
   const seriBonus = Math.min(seri, SERI_MAKS) * SERI_BONUS;
-  const miktar = eko.rastgele(3000, 6000) * (premium ? 2 : 1) + seriBonus;
+  const miktar = eko.rastgele(1000, 2000) * (premium ? 2 : 1) + seriBonus;
 
   // Aynı anda iki kez almayı engellemek için koşullu ve atomik güncelleme
   const yeni = await Kullanici.findOneAndUpdate(

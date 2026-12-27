@@ -222,7 +222,8 @@ function kur(client, depo) {
     const durum = await durumAl(d.message_id);
     if (!durum) return;
     const secim = coz(durum.rows).secenekler.find((s) => s.tepki === d.emoji.name);
-    if (!secim) return;
+    if (!secim) return console.log(`[TEŞHİS] Buton mesajında bu emoji seçenek değil: ${d.emoji.name} mesaj=${d.message_id}`);
+    console.log(`[TEŞHİS] Buton seçimi alındı: ${d.emoji.name} kullanıcı=${d.user_id} mesaj=${d.message_id}`);
 
     // Kullanıcının tepkisini geri al ki tekrar basabilsin ("Mesajları Yönet" izni gerekir)
     istek({ method: 'DELETE', fullRoute: `${tepkiYolu(d.channel_id, d.message_id, secim.tepki)}/${d.user_id}` }).catch(() => {});

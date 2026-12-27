@@ -14,11 +14,11 @@ const RUTBELER = [
 
 // Kazma numaraları (markette 1-5) bu listedeki sıraya göre verilir.
 const KAZMALAR = [
-  { id: 'tahta', ad: 'Tahta Kazma', adEn: 'Wooden Pickaxe', emoji: '🪵', fiyat: 500, hak: 15, kazanc: [100, 400], xp: [2, 4] },
-  { id: 'tas', ad: 'Taş Kazma', adEn: 'Stone Pickaxe', emoji: '🪨', fiyat: 25000, hak: 25, kazanc: [1000, 3000], xp: [4, 6] },
-  { id: 'demir', ad: 'Demir Kazma', adEn: 'Iron Pickaxe', emoji: '⛓️', fiyat: 100000, hak: 30, kazanc: [4000, 12000], xp: [6, 9] },
-  { id: 'elmas', ad: 'Elmas Kazma', adEn: 'Diamond Pickaxe', emoji: '💎', fiyat: 500000, hak: 40, kazanc: [20000, 60000], xp: [8, 12] },
-  { id: 'kromatik', ad: 'Kromatik Kazma', adEn: 'Chromatic Pickaxe', emoji: '🌈', fiyat: 2000000, hak: 50, kazanc: [100000, 300000], xp: [8, 14] },
+  { id: 'tahta', ad: 'Tahta Kazma', adEn: 'Wooden Pickaxe', emoji: '🪵', fiyat: 1000, hak: 15, kazanc: [60, 240], xp: [2, 4] },
+  { id: 'tas', ad: 'Taş Kazma', adEn: 'Stone Pickaxe', emoji: '🪨', fiyat: 30000, hak: 25, kazanc: [900, 2700], xp: [4, 6] },
+  { id: 'demir', ad: 'Demir Kazma', adEn: 'Iron Pickaxe', emoji: '⛓️', fiyat: 150000, hak: 30, kazanc: [3500, 10500], xp: [6, 9] },
+  { id: 'elmas', ad: 'Elmas Kazma', adEn: 'Diamond Pickaxe', emoji: '💎', fiyat: 750000, hak: 40, kazanc: [14000, 42000], xp: [8, 12] },
+  { id: 'kromatik', ad: 'Kromatik Kazma', adEn: 'Chromatic Pickaxe', emoji: '🌈', fiyat: 3000000, hak: 50, kazanc: [45000, 135000], xp: [8, 14] },
 ];
 
 // Ürün adını sunucu diline göre verir
@@ -27,8 +27,8 @@ const urunAdi = (urun, dil) => (dil === 'en' && urun.adEn ? urun.adEn : urun.ad)
 const rutbeAdi = (r, botAdi, dil) => `${botAdi} ${dil === 'en' && r.ekEn ? r.ekEn : r.ek}`;
 const rutbeBul = (seviye) => [...RUTBELER].reverse().find((r) => seviye >= r.seviye) || RUTBELER[0];
 const xpGerekli = (seviye) => 100 * seviye;          // seviye -> seviye+1 için gereken XP
-const seviyeOdulu = (seviye) => seviye * 2000;        // örn. 5. seviye = 10.000 coin
-const rutbeOdulu = (r) => r.seviye * 5000;            // örn. 5. seviye rütbesi = 25.000 coin
+const seviyeOdulu = (seviye) => seviye * 1000;        // örn. 5. seviye = 5.000 coin
+const rutbeOdulu = (r) => r.seviye * 2500;            // örn. 5. seviye rütbesi = 12.500 coin
 
 const rastgele = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 const sayi = (n) => Number(n || 0).toLocaleString('tr-TR');
