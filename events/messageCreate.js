@@ -11,6 +11,7 @@ const { t, dilSec } = require('../utils/dil');
 const eko = require('../utils/ekonomi/ekonomi');
 const ekOyunlar = require('../utils/oyun/ekOyunlar');
 const selam = require('../utils/moderasyon/selam');
+const engel = require('../utils/moderasyon/engel');
 
 // Komutlar arası kısa bekleme (aynı kişinin saniyede birden fazla komut göndermesini engeller)
 const komutSogutma = new Map();
@@ -174,6 +175,10 @@ module.exports = {
     tr.dil = dil;
     const icerik = message.content || '';
 
+    // --- ENGELLER (küfür, link, spam, büyük harf) ---
+    try { if (await engel.denetle(message, sunucuAyarlari, dil)) return; }
+    catch (err) { console.error('[ENGEL]', err); }
+
     // --- KOMUT MU? ---
     // Komut adı sadece yüklü komutlar arasından seçilir (dosya yolu kullanıcı girdisinden oluşturulmaz).
     let komut = null;
@@ -211,7 +216,8 @@ module.exports = {
 
       // 1. Otomatik mesaj (otomesaj)
       if (sunucuAyarlari && sunucuAyarlari.autoResponses && sunucuAyarlari.autoResponses.length > 0 && icerik) {
-        const eslesen = sunucuAyarlari.autoResponses.find((r) => r.trigger.toLowerCase() === icerik.toLowerCase());
+        const sade = (s) => s.toLocaleLowerCase('tr-TR').replace(/\s+/g, ' ').trim();
+        const eslesen = sunucuAyarlari.autoResponses.find((r) => sade(r.trigger) === sade(icerik));
         if (eslesen) {
           return message.reply({ content: eslesen.response, allowedMentions: { parse: ['users', 'roles'], repliedUser: false } }).catch(() => {});
         }

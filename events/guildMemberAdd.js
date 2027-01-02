@@ -2,6 +2,7 @@ const { EmbedBuilder } = require('discord.js');
 const Sunucu = require('../models/Sunucu');
 const Basvuru = require('../models/Basvuru');
 const B = require('../utils/botlist/botlistMesaj');
+const { uyeOlayi } = require('../utils/moderasyon/karsilama');
 const { t, dilSec } = require('../utils/dil');
 
 module.exports = {
@@ -12,6 +13,8 @@ module.exports = {
       if (!sunucuAyarlari) return;
       const tr = (k, v) => t(dilSec(sunucuAyarlari.dil), k, v);
       tr.dil = dilSec(sunucuAyarlari.dil);
+
+      await uyeOlayi(member, 'hosgeldin');
 
       // --- 1. HAYALET PING SİSTEMİ (botlara ping atılmaz) ---
       if (!member.user.bot && sunucuAyarlari.hayaletPingKanalId) {

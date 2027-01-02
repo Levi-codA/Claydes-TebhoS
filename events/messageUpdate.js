@@ -2,6 +2,8 @@ const { EmbedBuilder } = require('discord.js');
 const { logGonder } = require('../utils/core/log');
 const { kod } = require('../utils/core/yardimci');
 const { dilAl } = require('../utils/dil');
+const Sunucu = require('../models/Sunucu');
+const engel = require('../utils/moderasyon/engel');
 
 module.exports = {
   name: 'messageUpdate',
@@ -13,6 +15,12 @@ module.exports = {
     if (!newMessage.guild || !newMessage.content) return;
     if (oldMessage.content === newMessage.content) return;
     if (!newMessage.author || newMessage.author.bot) return;
+
+    // Mesaj sonradan düzenlenip engel aşılmasın
+    try {
+      const ayar = await Sunucu.findOne({ guildId: newMessage.guild.id }).lean();
+      await engel.denetle(newMessage, ayar, ayar?.dil, true);
+    } catch (err) { console.error('[ENGEL]', err.message); }
 
     const tr = await dilAl(newMessage.guild.id);
     const embed = new EmbedBuilder()

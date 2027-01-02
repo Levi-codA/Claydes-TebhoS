@@ -43,7 +43,7 @@ function clientOlustur(adresler) {
     GatewayIntentBits.GuildMessageReactions,
   ],
   // Bot yeniden başladıktan sonra eski mesajlara atılan tepkiler/silinen mesajlar da algılansın diye
-  partials: [Partials.Message, Partials.Channel, Partials.Reaction, Partials.User],
+  partials: [Partials.GuildMember, Partials.Message, Partials.Channel, Partials.Reaction, Partials.User],
     ...tebhos.clientAyarlari(adresler),
   });
   client.on('raw', tebhos.paketDuzelt);

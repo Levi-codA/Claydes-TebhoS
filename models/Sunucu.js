@@ -17,6 +17,15 @@ const sunucuSchema = new mongoose.Schema({
     logKanalId: String,
     hayaletPingKanalId: String,
 
+    hosgeldinKanalId: String,
+    baybayKanalId: String,
+    engel: {
+        kufur: Boolean,
+        link: Boolean,
+        spam: Boolean,
+        caps: Boolean
+    },
+
     autoResponses: [
         {
             trigger: { type: String, required: true },

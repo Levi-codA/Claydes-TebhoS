@@ -4,6 +4,20 @@ const { hataEmbed, uyariEmbed, basariEmbed, kod, kisalt } = require('../../utils
 
 const MAX_OTOMESAJ = 50;
 
+// "selamün aleyküm / aleyküm selam"  veya  ""selamün aleyküm" aleyküm selam"  veya  "gg aynen"
+function ayir(metin) {
+  const tirnak = metin.match(/^["“”]([^"“”]+)["“”]\s*(.+)$/);
+  if (tirnak) return { tetikleyici: tirnak[1].trim(), cevap: tirnak[2].trim() };
+  const i = metin.indexOf('/');
+  // "https://..." içindeki eğik çizgi ayraç sayılmaz
+  if (i > 0 && !/https?:$/i.test(metin.slice(0, i))) {
+    return { tetikleyici: metin.slice(0, i).trim(), cevap: metin.slice(i + 1).trim() };
+  }
+  const [ilk = '', ...kalan] = metin.split(' ');
+  return { tetikleyici: ilk, cevap: kalan.join(' ') };
+}
+
+module.exports.ayir = ayir;
 module.exports.run = async (client, message, args, config) => {
   if (!message.member.permissions.has(PermissionsBitField.Flags.Administrator)) {
     return message.reply({ embeds: [hataEmbed(config.t('err_admin'))] });
@@ -23,7 +37,7 @@ module.exports.run = async (client, message, args, config) => {
 
   // --- SİL ---
   if (islem === 'sil' || islem === 'delete' || islem === 'remove') {
-    const hedef = args[1];
+    const hedef = args.slice(1).join(' ').replace(/^["“”]|["“”]$/g, '').trim();
     if (!hedef) return message.reply({ embeds: [uyariEmbed(config.t('mod_am_del_usage', { p }))] });
     const sunucu = await Sunucu.findOne({ guildId: message.guild.id });
     const onceki = sunucu?.autoResponses?.length || 0;
@@ -38,8 +52,7 @@ module.exports.run = async (client, message, args, config) => {
   }
 
   // --- EKLE / GÜNCELLE ---
-  const tetikleyici = args[0];
-  const cevap = args.slice(1).join(' ');
+  const { tetikleyici, cevap } = ayir(args.join(' '));
 
   if (!tetikleyici || !cevap) {
     return message.reply({ embeds: [uyariEmbed(config.t('mod_am_usage', { p }))] });
