@@ -47,7 +47,7 @@ async function tepkileriEkle(message, emojis) {
   return sonuc;
 }
 
-function menuKaydet(message, { ownerId, sure = 15 * 60 * 1000, handler, bitince, kullaniciTepkisiniKaldir = false, emojiler = [] } = {}) {
+function menuKaydet(message, { ownerId, sure = 15 * 60 * 1000, handler, bitince, kullaniciTepkisiniKaldir = true, emojiler = [] } = {}) {
   if (!message?.id || typeof handler !== 'function') throw new Error('Tepki menüsü için mesaj ve handler gereklidir.');
   const onceki = menuler.get(message.id);
   if (onceki?.timer) clearTimeout(onceki.timer);
@@ -94,8 +94,7 @@ async function isle(reaction, user) {
     } catch (error) {
       console.error('[TEBHOS MENÜ] Tepki işlenemedi:', error);
     } finally {
-      // Varsayılan olarak kullanıcı tepkisini silme: seçim emojisi anında kaybolmasın.
-      // Kullanıcı aynı seçeneği yeniden kullanmak isterse kendi tepkisini kaldırıp tekrar ekleyebilir.
+      // Kullanıcının tepkisi geri alınır ki aynı emojiye tekrar basabilsin ("Mesajları Yönet" izni gerekir)
       if (menu.kullaniciTepkisiniKaldir) {
         await reaction.users.remove(user.id).catch((error) => {
           console.warn('[TEBHOS MENÜ] Kullanıcı tepkisi kaldırılamadı:', error.message);

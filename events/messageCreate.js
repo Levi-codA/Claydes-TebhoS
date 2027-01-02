@@ -10,6 +10,7 @@ const { tdkdeVarMi } = require('../utils/oyun/tdk');
 const { t, dilSec } = require('../utils/dil');
 const eko = require('../utils/ekonomi/ekonomi');
 const ekOyunlar = require('../utils/oyun/ekOyunlar');
+const selam = require('../utils/moderasyon/selam');
 
 // Komutlar arası kısa bekleme (aynı kişinin saniyede birden fazla komut göndermesini engeller)
 const komutSogutma = new Map();
@@ -180,7 +181,9 @@ module.exports = {
     let komutAdi = '';
     let args = [];
 
-    if (prefix && icerik.startsWith(prefix)) {
+    // Prefix büyük/küçük harf fark etmeden çalışır (C = c)
+    const kucuk = (s) => s.toLocaleLowerCase('tr-TR');
+    if (prefix && kucuk(icerik.slice(0, prefix.length)) === kucuk(prefix)) {
       const parcalar = icerik.slice(prefix.length).trim().split(/ +/);
       ham = (parcalar.shift() || '').toLowerCase().replace(/\u0307/g, '');
       komutAdi = ALIAS[ham] || ham;
@@ -218,6 +221,11 @@ module.exports = {
       let oyunKanali = false;
       try { oyunKanali = await oyunIsle(message, tr); }
       catch (err) { console.log('Oyun hatası:', err); }
+
+      // Selam cevabı (oyun kanallarında verilmez; "selam" orada oyun kelimesidir)
+      if (!oyunKanali && selam.selamMi(icerik)) {
+        message.reply({ content: selam.CEVAP, allowedMentions: { parse: [], repliedUser: false } }).catch(() => {});
+      }
 
       // 3. Sohbet XP'si (oyun kanallarında verilmez)
       if (!oyunKanali && icerik) {
