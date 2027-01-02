@@ -10,7 +10,7 @@ const { tdkdeVarMi } = require('../utils/oyun/tdk');
 const { t, dilSec } = require('../utils/dil');
 const eko = require('../utils/ekonomi/ekonomi');
 const ekOyunlar = require('../utils/oyun/ekOyunlar');
-const selam = require('../utils/moderasyon/selam');
+const selam = require('../commands/moderasyon/sa-as');
 const engel = require('../utils/moderasyon/engel');
 
 // Komutlar arası kısa bekleme (aynı kişinin saniyede birden fazla komut göndermesini engeller)
