@@ -230,7 +230,7 @@ module.exports = {
 
       // Selam cevabı (oyun kanallarında verilmez; "selam" orada oyun kelimesidir)
       if (!oyunKanali && !sunucuAyarlari?.saKapali && selam.selamMi(icerik)) {
-        message.reply({ content: selam.CEVAP, allowedMentions: { parse: [], repliedUser: false } }).catch(() => {});
+        message.reply({ content: selam.rastgeleCevap(), allowedMentions: { parse: [], repliedUser: false } }).catch(() => {});
       }
 
       // 3. Sohbet XP'si (oyun kanallarında verilmez)

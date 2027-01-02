@@ -3,8 +3,14 @@ const Sunucu = require('../../models/Sunucu');
 const { hataEmbed, uyariEmbed, basariEmbed } = require('../../utils/core/yardimci');
 
 // "sa" yazana otomatik cevap. Yazım farkları (nokta, boşluk, Türkçe harf) önemsizdir.
-// Botun verdiği cevabı değiştirmek için aşağıdaki yazıyı değiştir:
-const CEVAP = 'Aleyküm selam';
+// Botun cevapları: her seferinde bu listeden biri rastgele seçilir.
+// Yeni cevap eklemek için tırnak içinde yaz ve satır sonuna virgül koy.
+const CEVAPLAR = [
+  'Aleyküm selam<:1000083164:1586123136565248015>',
+  'Aleyküm selam hoşgeldin<a:emoji193:1579538630907527168>',
+  'As hg',
+];
+const rastgeleCevap = () => CEVAPLAR[Math.floor(Math.random() * CEVAPLAR.length)];
 
 const KALIP = /^(s+a+|sea|slm|selam(lar)?|selam(in|un|u|n)?aleyk(u|i)m)$/;
 
@@ -34,4 +40,5 @@ module.exports.run = async (client, message, args, config) => {
 };
 
 module.exports.selamMi = selamMi;
-module.exports.CEVAP = CEVAP;
+module.exports.CEVAPLAR = CEVAPLAR;
+module.exports.rastgeleCevap = rastgeleCevap;
