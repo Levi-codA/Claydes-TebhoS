@@ -12,6 +12,7 @@ const kullaniciSchema = new mongoose.Schema({
   kazmalar: [{ id: String, kalan: Number, _id: false }],
   baltalar: [{ id: String, kalan: Number, _id: false }],
   odun: { type: Number, default: undefined },
+  gorev: { type: mongoose.Schema.Types.Mixed, default: undefined }, // günlük görev sayaçları
   // Kasalar ve koleksiyon: { bronz: 2 } / { kedi: 3 } biçiminde sayaçlar (Mixed: nokta yoluyla $inc yapılır)
   kasalar: { type: mongoose.Schema.Types.Mixed, default: undefined },
   koleksiyon: { type: mongoose.Schema.Types.Mixed, default: undefined },

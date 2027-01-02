@@ -1,6 +1,7 @@
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 const eko = require('../../utils/ekonomi/ekonomi');
 const M = require('../../utils/oyun/oyunMantik');
+const gorev = require('../../utils/ekonomi/gorev');
 const { baslik, yazar } = require('../../utils/core/stil');
 const { E, B, KART_EMOJI } = require('../../utils/core/emojiler');
 const { hataEmbed, uyariEmbed } = require('../../utils/core/yardimci');
@@ -89,6 +90,8 @@ module.exports.run = async (client, message, args, config) => {
     console.error('[BJ] Mesaj gönderilemedi, bahis iade edildi:', err.message);
     return;
   }
+
+  gorev.ilerle(id, 'oyun', message.channel);
 
   // Başlangıçta blackjack varsa oyun hemen biter
   if (M.blackjackMi(oyuncu) || M.blackjackMi(dagitici)) return bitir(null);

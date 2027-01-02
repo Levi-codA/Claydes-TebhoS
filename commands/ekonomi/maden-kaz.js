@@ -1,6 +1,7 @@
 const { EmbedBuilder } = require('discord.js');
 const Kullanici = require('../../models/Kullanici');
 const eko = require('../../utils/ekonomi/ekonomi');
+const gorev = require('../../utils/ekonomi/gorev');
 const { uyariEmbed } = require('../../utils/core/yardimci');
 
 const BEKLEME = 30 * 1000;
@@ -59,6 +60,8 @@ module.exports.run = async (client, message, args, config) => {
       .setDescription(`${tanim.emoji} • ${tr('mine_broke', { kazma: eko.urunAdi(tanim, config.dil), p: config.prefix }).replace('\n', '\n🪙 • ')}`);
     await message.channel.send({ content: `${message.author}`, embeds: [kirik] }).catch(() => {});
   }
+
+  await gorev.ilerle(id, 'maden', message.channel);
 
   const sonuc = await eko.xpEkle(id, xp);
   await eko.seviyeBildir(client, message.channel, message.author, sonuc, tr, config.dil);

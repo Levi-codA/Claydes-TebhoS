@@ -1,6 +1,7 @@
 const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 const eko = require('../../utils/ekonomi/ekonomi');
 const M = require('../../utils/oyun/oyunMantik');
+const gorev = require('../../utils/ekonomi/gorev');
 const { baslik, yazar } = require('../../utils/core/stil');
 const { E, B } = require('../../utils/core/emojiler');
 const { hataEmbed, uyariEmbed } = require('../../utils/core/yardimci');
@@ -96,6 +97,8 @@ module.exports.run = async (client, message, args, config) => {
     console.error('[RULET] Mesaj gönderilemedi, bahis iade edildi:', err.message);
     return;
   }
+
+  gorev.ilerle(id, 'oyun', message.channel);
 
   const toplayici = msg.createMessageComponentCollector({
     time: SURE_MS,

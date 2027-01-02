@@ -1,55 +1,52 @@
+const { EmbedBuilder } = require('discord.js');
 const Kullanici = require('../../models/Kullanici');
 const eko = require('../../utils/ekonomi/ekonomi');
-const { EmbedBuilder } = require('discord.js');
-const { uyariEmbed } = require('../../utils/core/yardimci');
+const gorev = require('../../utils/ekonomi/gorev');
+const { ciz, BASAMAKLAR } = require('../../utils/ekonomi/gunlukKart');
+const { dosyaliMesajGonder } = require('../../utils/tebhos/dosyaGonder');
 
 const BEKLEME = 24 * 60 * 60 * 1000;
-const SERI_BONUS = 50; // seri başına eklenen bonus coin
-const SERI_MAKS = 30; // bonus en fazla bu kadar günlük seriye kadar artar
-
-// 7 günlük seri çubuğu: ▰▰▰▱▱▱▱
-const haftaCubugu = (seri) => {
-  const dolu = seri % 7 === 0 ? 7 : seri % 7;
-  return '▰'.repeat(dolu) + '▱'.repeat(7 - dolu);
-};
 
 module.exports.run = async (client, message, args, config) => {
-  const tr = config.t;
+  const en = config.dil === 'en';
   const id = message.author.id;
-  const k = await eko.hesapGetir(id);
+  let hesap = await eko.hesapGetir(id);
   const simdi = Date.now();
+  let miktar = 0;
+  let haftalik = 0;
 
-  const bekle = () => uyariEmbed(tr('daily_wait', { sure: eko.sureYaz(BEKLEME - (simdi - new Date(k.sonGunluk).getTime()), config.dil) }));
-  if (k.sonGunluk && simdi - new Date(k.sonGunluk).getTime() < BEKLEME) return message.reply({ embeds: [bekle()] });
+  if (!hesap.sonGunluk || simdi - new Date(hesap.sonGunluk).getTime() >= BEKLEME) {
+    // Seri: önceki ödül 48 saat içindeyse devam eder, yoksa 1'den başlar
+    const seri = eko.seriGetir(hesap, simdi) + 1;
+    const basamak = BASAMAKLAR[(seri - 1) % 7] * (eko.premiumMu(hesap) ? 2 : 1);
+    const bonus = seri % 7 === 0 ? gorev.HAFTALIK.odul : 0;
+    // Aynı anda iki kez almayı engellemek için koşullu ve atomik güncelleme
+    const yeni = await Kullanici.findOneAndUpdate(
+      { userId: id, $or: [{ sonGunluk: null }, { sonGunluk: { $lt: new Date(simdi - BEKLEME) } }] },
+      { $inc: { coin: basamak + bonus }, $set: { sonGunluk: new Date(simdi), seri } },
+      { returnDocument: 'after' }
+    );
+    if (yeni) { hesap = yeni; miktar = basamak; haftalik = bonus; }
+    else hesap = await eko.hesapGetir(id);
+  }
 
-  const premium = eko.premiumMu(k);
-  // Seri: önceki ödül 48 saat içindeyse devam eder, yoksa 1'den başlar
-  const seri = eko.seriGetir(k, simdi) + 1;
-  const seriBonus = Math.min(seri, SERI_MAKS) * SERI_BONUS;
-  const miktar = eko.rastgele(1000, 2000) * (premium ? 2 : 1) + seriBonus;
-
-  // Aynı anda iki kez almayı engellemek için koşullu ve atomik güncelleme
-  const yeni = await Kullanici.findOneAndUpdate(
-    { userId: id, $or: [{ sonGunluk: null }, { sonGunluk: { $lt: new Date(simdi - BEKLEME) } }] },
-    { $inc: { coin: miktar }, $set: { sonGunluk: new Date(simdi), seri } },
-    { returnDocument: 'after' }
-  );
-  if (!yeni) return message.reply({ embeds: [bekle()] });
-
-  const haftaTamam = seri % 7 === 0;
+  const seri = eko.seriGetir(hesap, simdi);
+  const sonraki = Math.floor((new Date(hesap.sonGunluk).getTime() + BEKLEME) / 1000);
+  const ilk = miktar
+    ? `🪙 **+${eko.sayi(miktar)} coin** ${en ? 'added. Come back tomorrow!' : 'hesabında. Yarın da gel, serin büyüsün.'}${haftalik ? `\n🎉 ${en ? 'Weekly bonus' : 'Haftalık seri bonusu'}: **+${eko.sayi(haftalik)}**` : ''}`
+    : `⏳ ${en ? "You already claimed today's reward." : 'Bugünkü ödülünü zaten aldın.'}`;
   const embed = new EmbedBuilder()
-    .setColor('#F1C40F')
-    .setAuthor({ name: `${client.user.username} | ${tr('daily_title')}`, iconURL: client.user.displayAvatarURL() })
-    .setThumbnail(message.author.displayAvatarURL())
-    .setDescription(`{odul_emoji} ${tr('daily_got')}\n# +${eko.sayi(miktar)} {coin_emoji}\n${[
-      premium ? tr('bonus_premium').trim() : null,
-      tr('daily_streak_bonus', { bonus: eko.sayi(seriBonus) }),
-    ].filter(Boolean).join(' • ')}`)
-    .addFields(
-      { name: `{coin_emoji} ${tr('lbl_new_balance')}`, value: `**${eko.sayi(yeni.coin)}**`, inline: true },
-      { name: `{seri_atesi_emoji} ${tr('lbl_streak')}`, value: `**${tr('streak_days', { n: seri })}**`, inline: true },
-      { name: `{konfeti_emoji} ${tr('daily_week')}`, value: `${haftaCubugu(seri)} **${haftaTamam ? 7 : seri % 7}/7**${haftaTamam ? `\n${tr('daily_week_done')}` : ''}`, inline: false }
-    )
-    .setFooter({ text: tr('daily_footer') });
-  message.reply({ embeds: [embed], allowedMentions: { repliedUser: false } });
+    .setColor(miktar ? '#2ECC71' : '#F1C40F')
+    .setTitle(message.author.username)
+    .setDescription(`${ilk}\n\n> 🔥 ${en ? 'Streak' : 'Seri'}: **${seri}** ${en ? 'days' : 'gün'} | 🪙 ${en ? 'Balance' : 'Bakiye'}: **${eko.sayi(hesap.coin)}**\n> 📅 ${en ? 'Next reward' : 'Günlük coin'}: <t:${sonraki}:R>`)
+    .setImage('attachment://gunluk.png');
+
+  const resim = await ciz({
+    ad: message.author.username,
+    avatarUrl: message.author.displayAvatarURL({ extension: 'png', size: 128 }),
+    bakiye: hesap.coin, seri, gorevler: gorev.durum(hesap), dil: config.dil,
+  });
+  await dosyaliMesajGonder(message.channel, { embeds: [embed], allowedMentions: { parse: [] } }, [
+    { attachment: resim, name: 'gunluk.png', contentType: 'image/png' },
+  ]);
 };
