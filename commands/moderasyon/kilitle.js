@@ -12,6 +12,8 @@ module.exports.run = async (client, message, args, config) => {
   }
 
   const eylem = args[0]?.toLowerCase();
+  const k = message.channel;
+  console.log(`[TEŞHİS] kilitle: kanal=${k?.id} tür=${k?.type} sınıf=${k?.constructor?.name} kısmi=${k?.partial} izinAyarı=${Boolean(k?.permissionOverwrites)} önbellekte=${message.guild.channels.cache.get(message.channelId)?.constructor?.name || 'yok'}`);
 
   // KİLİDİ AÇMA İŞLEMİ
   if (eylem === 'aç' || eylem === 'ac' || eylem === 'unlock' || eylem === 'open') {

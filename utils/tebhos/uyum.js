@@ -29,6 +29,8 @@ function paketDuzelt(paket) {
     const kod = [...(e.name || '')].map((c) => c.codePointAt(0).toString(16)).join('-');
     console.log(`[TEŞHİS] MESSAGE_REACTION_ADD kullanıcı=${paket.d?.user_id || '-'} emoji=${e.name || '-'} (${kod}) id=${e.id || '-'} sunucu=${paket.d?.guild_id || '-'} mesaj=${paket.d?.message_id}`);
   }
+  // Tebhos emojilerde rol listesi göndermiyor; discord.js bunu bekliyor
+  if (paket?.t === 'GUILD_EMOJIS_UPDATE') for (const emoji of paket.d?.emojis || []) emoji.roles ??= [];
   // discord.js giriş sırasında "application" bilgisini bekler; Tebhos göndermiyor
   if (paket?.t === 'READY' && paket.d && !paket.d.application) paket.d.application = { id: paket.d.user.id, flags: 0 };
   if (!paket || !['GUILD_CREATE', 'GUILD_UPDATE'].includes(paket.t)) return;
