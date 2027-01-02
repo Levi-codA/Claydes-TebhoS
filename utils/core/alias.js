@@ -17,6 +17,7 @@ const ALIAS = {
   'daily': 'gunluk', 'maden': 'maden-kaz', 'madenkaz': 'maden-kaz', 'kazma': 'kazmalar', 'envanter': 'kazmalar', 'inventory': 'kazmalar',
   'rütbe': 'rutbeler', 'rutbe': 'rutbeler', 'level': 'rank', 'seviye': 'rank',
   'top': 'liderlik', 'leaderboard': 'liderlik', 'sıralama': 'liderlik', 'siralama': 'liderlik', 'sıralamalar': 'liderlik', 'yumruk': 'yumruk-at', 'kiss': 'op', 'hug': 'saril', 'slap': 'tokat', 'pat': 'oksa',
+  'saas': 'sa-as',
   'lang': 'dil', 'language': 'dil', 'invite': 'davet',
 };
 

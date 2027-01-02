@@ -26,6 +26,8 @@ const sunucuSchema = new mongoose.Schema({
         caps: Boolean
     },
 
+    saKapali: Boolean,            // yoksa sa-as cevabı açık
+
     autoResponses: [
         {
             trigger: { type: String, required: true },

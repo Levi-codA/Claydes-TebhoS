@@ -28,7 +28,7 @@ const KATEGORILER = {
     ['otorol', 'otorol', null], ['otomesaj', 'otomesaj', 'autoreply'], ['hayalet-ping', 'hayalet_ping', 'channel_off'],
     ['log-ayarla', 'log_ayarla', 'channel_off'], ['rol-kur', 'rol_kur', null], ['prefix-değiştir', 'prefix_degistir', 'prefix'],
     ['disable', 'disable', 'cmd_all'], ['enable', 'enable', 'cmd_all'],
-    ['engel', 'engel', 'engel'], ['hoşgeldin', 'hosgeldin', 'channel_off'], ['baybay', 'baybay', 'channel_off'],
+    ['engel', 'engel', 'engel'], ['sa-as', 'sa_as', 'toggle'], ['hoşgeldin', 'hosgeldin', 'channel_off'], ['baybay', 'baybay', 'channel_off'],
   ] },
   botlist: { emoji: '🤖', color: 0x2b2d31, commands: [
     ['botlist-kur', 'botlist_kur', null], ['botlist-değiştir', 'botlist_degistir', null], ['botekle', 'botekle', null],

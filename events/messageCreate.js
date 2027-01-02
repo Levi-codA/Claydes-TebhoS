@@ -229,7 +229,7 @@ module.exports = {
       catch (err) { console.log('Oyun hatası:', err); }
 
       // Selam cevabı (oyun kanallarında verilmez; "selam" orada oyun kelimesidir)
-      if (!oyunKanali && selam.selamMi(icerik)) {
+      if (!oyunKanali && !sunucuAyarlari?.saKapali && selam.selamMi(icerik)) {
         message.reply({ content: selam.CEVAP, allowedMentions: { parse: [], repliedUser: false } }).catch(() => {});
       }
 
